@@ -1,0 +1,37 @@
+{% macro cls(code) -%}
+<span class="cls c-{{ code }}"><span class="sw" aria-hidden="true"></span><b>{{ code }}</b> {{ class_names[code].replace('_', ' ') }}</span>
+{%- endmacro %}
+
+{% macro location(obj) -%}
+{% if obj.lat is not none -%}
+<span class="num">{{ '%.6f'|format(obj.lat) }}, {{ '%.6f'|format(obj.lon) }}</span>
+<span class="muted">({% if obj.gps_source == 'exif' %}photo GPS{% elif obj.gps_source == 'browser' %}device GPS{% elif obj.gps_source == 'gpx' %}GPS track{% else %}typed in{% endif %}{% if obj.gps_accuracy_m %}, ±{{ obj.gps_accuracy_m|round|int }} m{% endif %})</span>
+{%- else -%}
+<span class="muted">No location</span>
+{%- endif %}
+{%- endmacro %}
+
+{% macro kind_label(kind) -%}
+{{ {'image': 'Photo', 'video': 'Video', 'live': 'Live'}[kind] }}
+{%- endmacro %}
+
+{% macro capture_row(c) -%}
+<li>
+  {% if c.kind == 'image' and c.result_path %}
+  <img class="thumb" src="{{ media_url(c.result_path) }}" alt="" loading="lazy">
+  {% else %}
+  <span class="thumb" aria-hidden="true">{{ kind_label(c.kind) }}</span>
+  {% endif %}
+  <div>
+    <a href="/captures/{{ c.id }}">{{ c.original_name or kind_label(c.kind) }}</a>
+    <div class="meta">
+      {{ kind_label(c.kind) }}, {{ c.created_at.strftime('%d %b %Y %H:%M') }}
+      {% if c.status in ('queued', 'processing') %}<br><b>{{ 'Waiting to start' if c.status == 'queued' else 'Processing, ' ~ ((c.progress or 0) * 100)|round|int ~ '%' }}</b>
+      {% elif c.status == 'failed' %}<br><span class="status-failed">Processing failed</span>{% endif %}
+    </div>
+  </div>
+  <div class="num" style="text-align:right">
+    <b>{{ c.detections|length }}</b> <span class="muted">found</span>
+  </div>
+</li>
+{%- endmacro %}

@@ -1,0 +1,177 @@
+# References for the thesis, in IEEE style.
+#
+# Every entry was checked against the publisher, the official proceedings or the project's own
+# page on 2026-12-04; `verified` lists where. Details that could not be confirmed (for
+# example a page range) are left out rather than guessed.
+#
+# In the chapters, cite with [@key] or [@key1; @key2]. scripts/build_thesis.py numbers the
+# references in order of first citation, as IEEE requires, and lists only the ones cited.
+
+maeda2018:
+  text: >-
+    H. Maeda, Y. Sekimoto, T. Seto, T. Kashiyama, and H. Omata, “Road damage detection and classification
+    using deep neural networks with smartphone images,” *Comput.-Aided Civil Infrastruct. Eng.*, vol. 33,
+    no. 12, pp. 1127–1141, Nov. 2018, doi: 10.1111/mice.12387.
+  verified: Wiley record via Structurae / Academia listings; arXiv:1801.09454
+
+arya2021:
+  text: >-
+    D. Arya, H. Maeda, S. K. Ghosh, D. Toshniwal, A. Mraz, T. Kashiyama, and Y. Sekimoto, “Deep
+    learning-based road damage detection and classification for multiple countries,” *Autom. Constr.*,
+    vol. 132, Dec. 2021, Art. no. 103935, doi: 10.1016/j.autcon.2021.103935.
+  verified: Structurae; X-MOL (Automation in Construction record)
+
+arya2020grddc:
+  text: >-
+    D. Arya *et al.*, “Global road damage detection: State-of-the-art solutions,” in *Proc. IEEE Int. Conf.
+    Big Data*, Atlanta, GA, USA, Dec. 2020, doi: 10.1109/BigData50022.2020.9377790.
+  verified: IEEE Xplore document 9377790; OpenAlex; arXiv:2011.08740
+
+arya2022crddc:
+  text: >-
+    D. Arya *et al.*, “Crowdsensing-based road damage detection challenge (CRDDC’2022),” in *Proc. IEEE
+    Int. Conf. Big Data*, Dec. 2022, doi: 10.1109/BigData55660.2022.10021040.
+  verified: OpenAlex record of the DOI; arXiv:2211.11362
+
+arya2024rdd2022:
+  text: >-
+    D. Arya, H. Maeda, S. K. Ghosh, D. Toshniwal, and Y. Sekimoto, “RDD2022: A multi-national image dataset
+    for automatic road damage detection,” *Geosci. Data J.*, vol. 11, no. 4, pp. 846–862, Oct. 2024,
+    doi: 10.1002/gdj3.260.
+  verified: DOAJ record (Geoscience Data Journal, Oct 2024); arXiv:2209.08538
+
+rdd2022data:
+  text: >-
+    D. Arya *et al.*, “RDD2022 – The multi-national road damage dataset released through CRDDC’2022,”
+    figshare, Oct. 2022, doi: 10.6084/m9.figshare.21431547.
+  verified: figshare record 21431547 (posted 2022-10-29, 20 authors, Arya first)
+
+zhang2016crack:
+  text: >-
+    L. Zhang, F. Yang, Y. D. Zhang, and Y. J. Zhu, “Road crack detection using deep convolutional neural
+    network,” in *Proc. IEEE Int. Conf. Image Process. (ICIP)*, Phoenix, AZ, USA, Sep. 2016,
+    pp. 3708–3712, doi: 10.1109/ICIP.2016.7533052.
+  verified: IEEE Xplore document 7533052; researchr BibTeX
+
+redmon2016:
+  text: >-
+    J. Redmon, S. Divvala, R. Girshick, and A. Farhadi, “You only look once: Unified, real-time object
+    detection,” in *Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)*, Las Vegas, NV, USA, Jun. 2016,
+    pp. 779–788, doi: 10.1109/CVPR.2016.91.
+  verified: CVF open access; IEEE Xplore document 7780460
+
+bochkovskiy2020:
+  text: >-
+    A. Bochkovskiy, C.-Y. Wang, and H.-Y. M. Liao, “YOLOv4: Optimal speed and accuracy of object
+    detection,” 2020, *arXiv:2004.10934*.
+  verified: arXiv:2004.10934
+
+jocher2024yolo11:
+  text: >-
+    G. Jocher and J. Qiu, “Ultralytics YOLO11,” software, ver. 11.0.0, 2024. [Online]. Available:
+    https://github.com/ultralytics/ultralytics
+  verified: Ultralytics YOLO11 documentation (official citation entry; no paper exists)
+
+jocher2026yolo26:
+  text: >-
+    G. Jocher, J. Qiu, M. Liu, S. Lyu, F. C. Akyon, and M. E. Kalfaoglu, “Ultralytics YOLO26: Unified
+    real-time end-to-end vision models,” 2026, *arXiv:2606.03748*.
+  verified: arXiv:2606.03748 (submitted 2026-06-02); Ultralytics YOLO26 documentation
+
+zhang2022bytetrack:
+  text: >-
+    Y. Zhang *et al.*, “ByteTrack: Multi-object tracking by associating every detection box,” in
+    *Computer Vision – ECCV 2022* (Lecture Notes in Computer Science, vol. 13682). Cham, Switzerland:
+    Springer, 2022, pp. 1–21, doi: 10.1007/978-3-031-20047-2_1.
+  verified: Springer DOI record; ECVA paper page; peeref
+
+everingham2010:
+  text: >-
+    M. Everingham, L. Van Gool, C. K. I. Williams, J. Winn, and A. Zisserman, “The Pascal visual object
+    classes (VOC) challenge,” *Int. J. Comput. Vis.*, vol. 88, pp. 303–338, 2010,
+    doi: 10.1007/s11263-009-0275-4.
+  verified: journal citation line in the paper; Oxford Research Archive
+
+lin2014coco:
+  text: >-
+    T.-Y. Lin *et al.*, “Microsoft COCO: Common objects in context,” in *Computer Vision – ECCV 2014*
+    (Lecture Notes in Computer Science, vol. 8693). Cham, Switzerland: Springer, 2014, pp. 740–755,
+    doi: 10.1007/978-3-319-10602-1_48.
+  verified: Springer PDF; Caltech repository
+
+hendrycks2019:
+  text: >-
+    D. Hendrycks and T. Dietterich, “Benchmarking neural network robustness to common corruptions and
+    perturbations,” in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2019, *arXiv:1903.12261*.
+  verified: ICLR 2019 poster page; arXiv:1903.12261
+
+jacob2018quant:
+  text: >-
+    B. Jacob *et al.*, “Quantization and training of neural networks for efficient integer-arithmetic-only
+    inference,” in *Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)*, 2018, pp. 2704–2713,
+    doi: 10.1109/CVPR.2018.00286.
+  verified: CVF open access
+
+kapoor2023leakage:
+  text: >-
+    S. Kapoor and A. Narayanan, “Leakage and the reproducibility crisis in machine-learning-based
+    science,” *Patterns*, vol. 4, no. 9, Sep. 2023, Art. no. 100804, doi: 10.1016/j.patter.2023.100804.
+  verified: PubMed Central record; authors' BibTeX
+
+zauner2010phash:
+  text: >-
+    C. Zauner, “Implementation and benchmarking of perceptual image hash functions,” M.S. thesis, Upper
+    Austria Univ. Appl. Sci., Hagenberg, Austria, 2010.
+  verified: phash.org publications page and thesis PDF
+
+pedregosa2011sklearn:
+  text: >-
+    F. Pedregosa *et al.*, “Scikit-learn: Machine learning in Python,” *J. Mach. Learn. Res.*, vol. 12,
+    no. 85, pp. 2825–2830, 2011.
+  verified: JMLR paper page and BibTeX
+
+paszke2019pytorch:
+  text: >-
+    A. Paszke *et al.*, “PyTorch: An imperative style, high-performance deep learning library,” in
+    *Adv. Neural Inf. Process. Syst. (NeurIPS)*, vol. 32, 2019, *arXiv:1912.01703*.
+  verified: NeurIPS proceedings page; arXiv:1912.01703 (page range not confirmed, so omitted)
+
+bradski2000opencv:
+  text: >-
+    G. Bradski, “The OpenCV library,” *Dr. Dobb’s J. Softw. Tools*, Nov. 2000.
+  verified: Dr. Dobb's archive (November 2000); opencv.org publications
+
+sinnott1984haversine:
+  text: >-
+    R. W. Sinnott, “Virtues of the haversine,” *Sky Telesc.*, vol. 68, no. 2, p. 159, 1984.
+  verified: secondary sources only (the article itself is not online); widely cited with these details
+
+gpx11:
+  text: >-
+    TopoGrafix, “GPX 1.1 schema documentation,” 2004. [Online]. Available: https://www.topografix.com/GPX/1/1/
+  verified: topografix.com (schema released 2004-08-09)
+
+nmea0183:
+  text: >-
+    National Marine Electronics Association, “NMEA 0183 interface standard,” ver. 4.11, Nov. 2018.
+  verified: NMEA release announcements reported by GPS World and Professional Mariner
+
+ramirez_fastapi:
+  text: >-
+    S. Ramírez, “FastAPI,” software. [Online]. Available: https://github.com/fastapi/fastapi
+  verified: CITATION.cff in the FastAPI repository
+
+agafonkin_leaflet:
+  text: >-
+    V. Agafonkin, “Leaflet,” software, ver. 1.9.4, 2023. [Online]. Available: https://leafletjs.com
+  verified: licence and header of the bundled leaflet.js 1.9.4
+
+onnxruntime:
+  text: >-
+    ONNX Runtime developers, “ONNX Runtime,” software, 2021. [Online]. Available: https://onnxruntime.ai
+  verified: onnxruntime.ai “Citing ONNX Runtime” page
+
+osm:
+  text: >-
+    OpenStreetMap contributors, “OpenStreetMap.” [Online]. Available: https://www.openstreetmap.org
+  verified: OpenStreetMap copyright and attribution page

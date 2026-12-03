@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets / local settings
+.env
+
+# Large or generated data (keep the folder placeholders)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+models/*
+!models/.gitkeep
+media/*
+!media/.gitkeep
+runs/
+*.zip
+*.part
+
+# OS / editor
+.DS_Store
+.vscode/
+
+# Model weights (downloaded or trained)
+*.pt
+*.onnx
+dist/
+
+# App database, backups and generated thesis files
+data/app/
+*.db
+*.db-wal
+*.db-shm
+*.bak-v*
+docs/thesis/build/

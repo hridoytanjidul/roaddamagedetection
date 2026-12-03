@@ -1,0 +1,83 @@
+{
+  "usable_images": 27823,
+  "background_images": 8889,
+  "valid_boxes": 40709,
+  "status_counts": {
+    "ok": 27823
+  },
+  "boxes_per_class": {
+    "D00": 16020,
+    "D10": 8837,
+    "D20": 9855,
+    "D40": 5997
+  },
+  "unknown_labels_dropped": {
+    "D44": 5057,
+    "D50": 3581,
+    "D43": 793,
+    "Repair": 277,
+    "D01": 179,
+    "D11": 45,
+    "D0w0": 1
+  },
+  "invalid_boxes_dropped": 1,
+  "size_mismatch_images": 0,
+  "boxes_clipped": 0,
+  "boxes_swapped_fixed": 0,
+  "per_country": {
+    "China_MotorBike": {
+      "files_total": 1977,
+      "status_ok": 1977,
+      "usable_images": 1977,
+      "background_images": 43,
+      "size_mismatch": 0,
+      "image_sizes": {
+        "512x512": 1977
+      }
+    },
+    "Czech": {
+      "files_total": 2829,
+      "status_ok": 2829,
+      "usable_images": 2829,
+      "background_images": 1757,
+      "size_mismatch": 0,
+      "image_sizes": {
+        "600x600": 2829
+      }
+    },
+    "India": {
+      "files_total": 7706,
+      "status_ok": 7706,
+      "usable_images": 7706,
+      "background_images": 4483,
+      "size_mismatch": 0,
+      "image_sizes": {
+        "720x720": 7706
+      }
+    },
+    "Japan": {
+      "files_total": 10506,
+      "status_ok": 10506,
+      "usable_images": 10506,
+      "background_images": 2606,
+      "size_mismatch": 0,
+      "image_sizes": {
+        "600x600": 10187,
+        "1024x1024": 147,
+        "540x540": 124,
+        "1080x1080": 48
+      }
+    },
+    "United_States": {
+      "files_total": 4805,
+      "status_ok": 4805,
+      "usable_images": 4805,
+      "background_images": 0,
+      "size_mismatch": 0,
+      "image_sizes": {
+        "640x640": 4805
+      }
+    }
+  },
+  "examples_of_errors": []
+}

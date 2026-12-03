@@ -1,0 +1,49 @@
+{
+  "seed": 42,
+  "images_after_exact_dedup": 27822,
+  "exact_duplicates_dropped": [
+    "United_States_003917"
+  ],
+  "groups_split_across_sets": 0,
+  "leakage_check": {
+    "val": {
+      "images": 4170,
+      "closer_than_or_equal_threshold_6": 0,
+      "min_distance_to_train": 8,
+      "median_distance_to_train": 12.0
+    },
+    "test": {
+      "images": 4195,
+      "closer_than_or_equal_threshold_6": 0,
+      "min_distance_to_train": 8,
+      "median_distance_to_train": 12.0
+    }
+  },
+  "images_per_country_per_split": {
+    "China_MotorBike": {
+      "train": 1356,
+      "val": 290,
+      "test": 331
+    },
+    "Czech": {
+      "train": 1981,
+      "val": 426,
+      "test": 422
+    },
+    "India": {
+      "train": 5395,
+      "val": 1157,
+      "test": 1154
+    },
+    "Japan": {
+      "train": 7357,
+      "val": 1577,
+      "test": 1572
+    },
+    "United_States": {
+      "train": 3368,
+      "val": 720,
+      "test": 716
+    }
+  }
+}

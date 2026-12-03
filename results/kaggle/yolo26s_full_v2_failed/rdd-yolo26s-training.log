@@ -1,0 +1,89 @@
+[{"stream_name":"stderr","time":8.850876708,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.850945113,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.850954918,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.850959588,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.497076422,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.497111515,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.497115394,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.497118074,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.986656322,"data":"Python 3.13.16 | PyTorch 2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":17.986704027000002,"data":"GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":17.986708366,"data":"free disk in /tmp: 2700.0 GB\n"}
+,{"stream_name":"stdout","time":17.986711148,"data":"free disk in /kaggle/working: 20.9 GB\n"}
+,{"stream_name":"stdout","time":17.986713861,"data":"project folder: /tmp/rdd_project | device: 0,1\n"}
+,{"stream_name":"stdout","time":22.132042441,"data":"bundle: /kaggle/input/datasets/asrafi10/rdd-project-bundle/rdd_project\n"}
+,{"stream_name":"stdout","time":22.132076161,"data":"RDD road-damage project bundle for Kaggle\n"}
+,{"stream_name":"stdout","time":22.132082196,"data":"created: 2026-11-22T20:01:59\n"}
+,{"stream_name":"stdout","time":22.13208615,"data":"train: 19457 images, 28257 boxes\n"}
+,{"stream_name":"stdout","time":22.132089894,"data":"val: 4170 images, 6038 boxes\n"}
+,{"stream_name":"stdout","time":22.132093589,"data":"test: 4195 images, 6410 boxes\n"}
+,{"stream_name":"stdout","time":22.132097611,"data":"\n"}
+,{"stream_name":"stdout","time":25.832645998,"data":"project copied to /tmp/rdd_project\n"}
+,{"stream_name":"stdout","time":25.85087782,"data":"$ /usr/bin/python3 -m pip install -q \"ultralytics==8.4.216\"\n"}
+,{"stream_name":"stdout","time":31.735472612,"data":"Creating new Ultralytics Settings v0.0.8 file ✅ \n"}
+,{"stream_name":"stdout","time":31.735499573,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":31.735504856,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings\n"}
+,{"stream_name":"stdout","time":31.737750951,"data":"ultralytics 8.4.216\n"}
+,{"stream_name":"stdout","time":31.754517628,"data":"$ /usr/bin/python3 -m src.data_prep.download --delete-zips\n"}
+,{"stream_name":"stdout","time":32.353429314,"data":"  range request failed (expected HTTP 206, got 403); retrying in 1s\n"}
+,{"stream_name":"stdout","time":33.460398759,"data":"  range request failed (expected HTTP 206, got 403); retrying in 2s\n"}
+,{"stream_name":"stdout","time":35.566728143,"data":"  range request failed (expected HTTP 206, got 403); retrying in 4s\n"}
+,{"stream_name":"stdout","time":39.673871245,"data":"  range request failed (expected HTTP 206, got 403); retrying in 8s\n"}
+,{"stream_name":"stdout","time":47.780766947000004,"data":"  range request failed (expected HTTP 206, got 403); retrying in 16s\n"}
+,{"stream_name":"stdout","time":63.889964274,"data":"  range request failed (expected HTTP 206, got 403); retrying in 32s\n"}
+,{"stream_name":"stdout","time":95.996768089,"data":"  range request failed (expected HTTP 206, got 403); retrying in 64s\n"}
+,{"stream_name":"stdout","time":160.361074861,"data":"  range request failed (expected HTTP 206, got 403); retrying in 128s\n"}
+,{"stream_name":"stdout","time":288.365534679,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":288.366586627,"data":"  File \"\u003cfrozen runpy\u003e\", line 203, in _run_module_as_main\n"}
+,{"stream_name":"stdout","time":288.367877666,"data":"  File \"\u003cfrozen runpy\u003e\", line 88, in _run_code\n"}
+,{"stream_name":"stdout","time":288.368694774,"data":"  File \"/tmp/rdd_project/src/data_prep/download.py\", line 259, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":288.369820789,"data":"    main()\n"}
+,{"stream_name":"stdout","time":288.370705764,"data":"    ~~~~^^\n"}
+,{"stream_name":"stdout","time":288.371563204,"data":"  File \"/tmp/rdd_project/src/data_prep/download.py\", line 196, in main\n"}
+,{"stream_name":"stdout","time":288.372341175,"data":"    remote, members = list_country_zips(session)\n"}
+,{"stream_name":"stdout","time":288.373117893,"data":"                      ~~~~~~~~~~~~~~~~~^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":288.373867595,"data":"  File \"/tmp/rdd_project/src/data_prep/download.py\", line 103, in list_country_zips\n"}
+,{"stream_name":"stdout","time":288.374634153,"data":"    remote = HTTPRangeFile(FIGSHARE_ZIP_URL, session)\n"}
+,{"stream_name":"stdout","time":288.375535601,"data":"  File \"/tmp/rdd_project/src/data_prep/download.py\", line 62, in __init__\n"}
+,{"stream_name":"stdout","time":288.376363294,"data":"    r = self._get(0, 0)\n"}
+,{"stream_name":"stdout","time":288.377159789,"data":"  File \"/tmp/rdd_project/src/data_prep/download.py\", line 77, in _get\n"}
+,{"stream_name":"stdout","time":288.377959329,"data":"    raise IOError(f\"giving up on bytes {start}-{end}\")\n"}
+,{"stream_name":"stdout","time":288.378664321,"data":"OSError: giving up on bytes 0-0\n"}
+,{"stream_name":"stdout","time":288.379473137,"data":"Reading RDD2022 zip index from figshare ...\n"}
+,{"stream_name":"stderr","time":291.171642708,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":291.172418559,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":291.1724421,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=39600)\n"}
+,{"stream_name":"stderr","time":291.172448229,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":291.172452193,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":291.172455856,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":291.172459125,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":291.172462465,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":291.172465945,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":291.172585536,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":291.172595051,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":291.172611156,"data":"Exception encountered at \"In [5]\":\n"}
+,{"stream_name":"stderr","time":291.172615994,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":291.172621155,"data":"RuntimeError                              Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":291.172625299,"data":"/tmp/ipykernel_23/1493904760.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":291.172629962,"data":"      1 t0 = time.time()\n"}
+,{"stream_name":"stderr","time":291.172634382,"data":"----\u003e 2 run(f\"{PY} -m src.data_prep.download --delete-zips\")\n"}
+,{"stream_name":"stderr","time":291.172638976,"data":"      3 print(f\"download + extract took {(time.time() - t0) / 60:.1f} min\")\n"}
+,{"stream_name":"stderr","time":291.172643788,"data":"\n"}
+,{"stream_name":"stderr","time":291.172648075,"data":"/tmp/ipykernel_23/2127252317.py in run(cmd, cwd)\n"}
+,{"stream_name":"stderr","time":291.172652027,"data":"     15         print(line, end=\"\", flush=True)\n"}
+,{"stream_name":"stderr","time":291.172656087,"data":"     16     if p.wait() != 0:\n"}
+,{"stream_name":"stderr","time":291.172659908,"data":"---\u003e 17         raise RuntimeError(f\"Command failed (exit code {p.returncode}): {cmd}\")\n"}
+,{"stream_name":"stderr","time":291.172664169,"data":"     18 \n"}
+,{"stream_name":"stderr","time":291.17266789,"data":"     19 import torch\n"}
+,{"stream_name":"stderr","time":291.172671816,"data":"\n"}
+,{"stream_name":"stderr","time":291.172677277,"data":"RuntimeError: Command failed (exit code 1): /usr/bin/python3 -m src.data_prep.download --delete-zips\n"}
+,{"stream_name":"stderr","time":291.17268509,"data":"\n"}
+,{"stream_name":"stderr","time":293.588197322,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":293.588228142,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":293.745566864,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":293.745595554,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":294.571981815,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":294.663977469,"data":"[NbConvertApp] Writing 24205 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":297.365067609,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":297.915086566,"data":"[NbConvertApp] Writing 317952 bytes to __results__.html\n"}
+]

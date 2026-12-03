@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "_macros.html" import cls, location %}
+{% block title %}Check photos – Road damage detection{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>Check photos</h1>
+  <p class="lede">Upload one or more photos of a road surface. The detector marks cracks and potholes, and the photo's own GPS tag (if the phone saved one) places it on the map.</p>
+</header>
+
+{% if errors %}
+<div class="notice errors" role="alert"><strong>Some photos were not checked.</strong>
+  <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+{% endif %}
+
+<form class="panel stack" method="post" action="/image" enctype="multipart/form-data" data-busy="Detecting damage…">
+  <div class="drop">
+    <label for="files">Road photos</label>
+    <input id="files" name="files" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple required>
+    <p class="small">JPEG or PNG, any size. You can select several at once, or drop them here.</p>
+  </div>
+  <div class="row">
+    <div style="flex: 1 1 18rem; max-width: 26rem">
+      <label for="conf">Minimum confidence <output class="range-out" for="conf" data-for="conf">{{ '%.2f'|format(conf) }}</output></label>
+      <input id="conf" name="conf" type="range" min="0.05" max="0.9" step="0.05" value="{{ conf }}">
+      <p class="small" style="margin:0.2rem 0 0">Lower finds more damage but also more false alarms.</p>
+    </div>
+  </div>
+  <details>
+    <summary>Photos have no GPS? Type the location yourself</summary>
+    <p class="hint" style="margin-top:0">Only used for photos without a GPS tag. Enter where the photo was taken, in decimal degrees (for example from Google Maps).</p>
+    <div class="row">
+      <div><label for="lat">Latitude</label><input id="lat" name="lat" type="text" inputmode="decimal" placeholder="e.g. 23.7808" size="14"></div>
+      <div><label for="lon">Longitude</label><input id="lon" name="lon" type="text" inputmode="decimal" placeholder="e.g. 90.4093" size="14"></div>
+    </div>
+  </details>
+  <div class="actions"><button class="btn" type="submit">Detect damage</button></div>
+</form>
+
+{% if results %}
+<section aria-labelledby="results" style="margin-top:2.25rem">
+  <h2 id="results">{{ results|length }} {{ 'photo' if results|length == 1 else 'photos' }} checked</h2>
+  {% for c in results %}
+  <article class="result">
+    <figure>
+      <img src="{{ media_url(c.result_path) }}" alt="{{ c.original_name }} with {{ c.detections|length }} detected damage boxes" width="{{ c.width }}" height="{{ c.height }}">
+      <figcaption>{{ c.original_name }}, {{ c.width }} × {{ c.height }} px</figcaption>
+    </figure>
+    <div>
+      <h3>{% if c.detections %}{{ c.detections|length }} found{% else %}No damage found{% endif %}</h3>
+      {% if c.detections %}
+      <div class="table-wrap"><table>
+        <thead><tr><th>Type</th><th class="num">Confidence</th></tr></thead>
+        <tbody>{% for d in c.detections|sort(attribute='confidence', reverse=true) %}
+          <tr><td>{{ cls(d.class_code) }}</td><td class="num">{{ '%.2f'|format(d.confidence) }}</td></tr>{% endfor %}
+        </tbody></table></div>
+      {% else %}
+      <p class="small">Nothing above confidence {{ '%.2f'|format(c.conf_threshold) }}. Try a lower minimum confidence.</p>
+      {% endif %}
+      <p class="loc"><b>Location:</b> {{ location(c) }}</p>
+      <p class="small"><a href="/captures/{{ c.id }}">Open this result</a></p>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

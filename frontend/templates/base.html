@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Road damage detection{% endblock %}</title>
+  <link rel="preload" href="/static/vendor/fonts/overpass-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/app.css">
+  {% block head %}{% endblock %}
+  <style>{% for c in classes %}.c-{{ c.code }}{--c: {{ c.color }}}{% endfor %}</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="road" aria-label="Main">
+    <a class="brand" href="/"><strong>Road damage detection</strong><span>Final year project</span></a>
+    <ul class="lanes">
+      {% set lanes = [("dashboard", "/", "Dashboard"), ("image", "/image", "Check photos"), ("video", "/video", "Check a video"),
+                      ("live", "/live", "Live camera"), ("map", "/map", "Damage map"), ("reports", "/reports", "Reports")] %}
+      {% for key, href, label in lanes %}
+      <li><a href="{{ href }}"{% if page == key or (key == 'video' and page == 'capture' and cap is defined and cap.kind == 'video') %} aria-current="page"{% endif %}>{{ label }}</a></li>
+      {% endfor %}
+    </ul>
+    <div class="road-foot">Detection model<b>{{ model.label }}</b></div>
+  </nav>
+  <main id="main">
+    {% if model.is_stand_in %}
+    <div class="notice" role="note"><strong>Development model in use.</strong> {{ model.note }}</div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<script src="/static/js/app.js" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

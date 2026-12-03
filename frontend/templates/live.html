@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import cls %}
+{% block title %}Live camera – Road damage detection{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>Live camera</h1>
+  <p class="lede">Point a camera at the road. Damage is marked as it appears, each instance is counted once, and it is saved with this device's GPS position when location is allowed.</p>
+</header>
+
+<div class="live-grid">
+  <div>
+    <div class="stage" id="stage">
+      <video id="cam" playsinline muted></video>
+      <canvas id="overlay" aria-hidden="true"></canvas>
+      <div class="idle" id="idle"><p>Camera off. Choose <b>Start camera</b> and allow camera access when the browser asks.</p></div>
+    </div>
+    <div class="actions" style="margin-top:0.9rem">
+      <button class="btn" id="start" type="button">Start camera</button>
+      <button class="btn secondary" id="stop" type="button" disabled>Stop and save</button>
+      <label class="radio" style="margin-left:0.5rem"><input type="checkbox" id="use-gps" checked> Save GPS position</label>
+    </div>
+    <p class="status-line" id="status" aria-live="polite">Not running.</p>
+  </div>
+
+  <aside class="panel">
+    <div style="max-width: 22rem">
+      <label for="conf">Minimum confidence <output class="range-out" for="conf" data-for="conf">{{ '%.2f'|format(conf) }}</output></label>
+      <input id="conf" type="range" min="0.05" max="0.9" step="0.05" value="{{ conf }}">
+      <p class="small" style="margin:0.2rem 0 0">Applies the next time the camera starts.</p>
+    </div>
+    <h2 style="margin-top:1.25rem">Counted this session</h2>
+    <ul class="counts" id="counts">
+      {% for c in classes %}<li><span>{{ cls(c.code) }}</span><b data-code="{{ c.code }}">0</b></li>{% endfor %}
+    </ul>
+    <h3 style="margin-top:1.1rem">Saved</h3>
+    <ul class="log" id="log"><li class="muted">Nothing yet.</li></ul>
+    <p class="small" id="session-link" hidden></p>
+  </aside>
+</div>
+
+<section class="panel" style="margin-top:2rem">
+  <h2>Using a phone</h2>
+  <p class="small">Browsers only allow the camera and GPS on this Mac (http://127.0.0.1) or on an <b>https://</b> address. To open the app on a phone over Wi-Fi, start the server with a certificate, as described in the README. Without GPS, detections are still saved and listed in Reports, but they can't appear on the map.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>window.CLASS_COLORS = {{ class_colors|tojson }};</script>
+<script src="/static/js/live.js" defer></script>
+{% endblock %}

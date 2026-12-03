@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_macros.html" import capture_row %}
+{% block content %}
+<header class="page-head">
+  <h1>Dashboard</h1>
+  <p class="lede">Everything the system has found so far, from uploaded photos, uploaded videos and live camera sessions.</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><span class="stat-value">{{ stats.captures }}</span><span class="stat-label">photos, videos and live sessions checked</span></div>
+  <div class="stat"><span class="stat-value">{{ stats.detections }}</span><span class="stat-label">damage instances found</span></div>
+  <div class="stat"><span class="stat-value">{% if stats.located_share is not none %}{{ (stats.located_share * 100)|round|int }}%{% else %}–{% endif %}</span>
+    <span class="stat-label">{% if stats.detections %}{{ stats.located }} of {{ stats.detections }} have a GPS location{% else %}have a GPS location{% endif %}</span></div>
+  <div class="stat"><span class="stat-value">{{ stats.processing }}</span><span class="stat-label">{{ 'video' if stats.processing == 1 else 'videos' }} being processed</span></div>
+</div>
+
+<div class="grid-2">
+  <section class="panel" aria-labelledby="by-type">
+    <h2 id="by-type">Damage found, by type</h2>
+    {% set mx = [stats.detections_by_class.values()|max, 1]|max %}
+    <ul class="bars">
+      {% for c in classes %}
+      {% set n = stats.detections_by_class[c.code] %}
+      <li class="bar-row c-{{ c.code }}" tabindex="0"
+          data-tip="{{ c.code }} {{ c.name }}: {{ n }}{% if stats.detections %} ({{ (n / stats.detections * 100)|round(1) }}% of all){% endif %}"
+          aria-label="{{ c.code }} {{ c.name }}: {{ n }}">
+        <span class="bar-name"><b>{{ c.code }}</b>{{ c.name }}</span>
+        <span class="bar-track"><span class="bar-fill" style="width: {{ (n / mx * 100)|round(2) if n else 0 }}%{% if not n %}; min-width: 0{% endif %}"></span></span>
+        <span class="bar-value">{{ n }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="small" style="margin-bottom:0">Videos and live sessions count each tracked instance once, however many frames it appears in.
+      <a href="/reports">See every detection</a></p>
+  </section>
+
+  <section class="panel" aria-labelledby="start">
+    <h2 id="start">Check the road</h2>
+    <div class="actions" style="flex-direction:column; align-items:stretch">
+      <a class="btn" href="/image">Check photos</a>
+      <a class="btn secondary" href="/video">Check a video</a>
+      <a class="btn secondary" href="/live">Start the live camera</a>
+    </div>
+    <p class="small" style="margin-bottom:0">Photos taken with location turned on are placed on the <a href="/map">damage map</a> automatically.</p>
+  </section>
+</div>
+
+<section aria-labelledby="recent">
+  <h2 id="recent">Recently checked</h2>
+  {% if recent %}
+  <ul class="captures">{% for c in recent %}{{ capture_row(c) }}{% endfor %}</ul>
+  {% else %}
+  <p class="muted">Nothing checked yet. <a href="/image">Upload a road photo</a> to see the detector at work.</p>
+  {% endif %}
+</section>
+{% endblock %}

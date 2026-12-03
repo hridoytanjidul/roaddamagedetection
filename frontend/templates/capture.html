@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% from "_macros.html" import cls, location, kind_label %}
+{% block title %}{{ cap.original_name or kind_label(cap.kind) }} – Road damage detection{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>{{ cap.original_name or kind_label(cap.kind) }}</h1>
+  <p class="lede">{{ kind_label(cap.kind) }} checked on {{ cap.created_at.strftime('%d %B %Y at %H:%M') }}
+    with minimum confidence {{ '%.2f'|format(cap.conf_threshold or default_conf) }}.</p>
+</header>
+
+{% if cap.status in ('queued', 'processing') %}
+<section class="panel" id="job" data-capture="{{ cap.id }}" aria-live="polite">
+  <h2 id="job-title">{{ 'Waiting to start' if cap.status == 'queued' else 'Checking the video' }}</h2>
+  <div class="progress" role="progressbar" aria-labelledby="job-title" aria-valuemin="0" aria-valuemax="100"
+       aria-valuenow="{{ ((cap.progress or 0) * 100)|round|int }}"><div style="width: {{ ((cap.progress or 0) * 100)|round(1) }}%"></div></div>
+  <p class="small" id="job-text">{{ ((cap.progress or 0) * 100)|round|int }}% done. This page refreshes by itself when the video is ready.</p>
+</section>
+
+{% elif cap.status == 'failed' %}
+<div class="notice errors" role="alert"><strong>Processing failed.</strong> {{ cap.error }}<br>
+  Check that the file plays on this computer, then upload it again.</div>
+
+{% else %}
+<div class="grid-2">
+  <div>
+    {% if cap.kind == 'image' %}
+    <figure style="margin:0"><img class="media-frame" src="{{ media_url(cap.result_path) }}" alt="Photo with detected damage boxes" width="{{ cap.width }}" height="{{ cap.height }}"></figure>
+    <p class="actions small" style="margin-top:0.6rem"><a href="{{ media_url(cap.media_path) }}">Original photo</a> <a href="{{ media_url(cap.result_path) }}" download>Download marked photo</a></p>
+    {% elif cap.kind == 'video' %}
+    <video class="media-frame" src="{{ media_url(cap.result_path) }}" controls preload="metadata" playsinline></video>
+    <p class="small">{% if summary.video_codec == 'mp4v' %}If the video doesn't play here, download it and open it in VLC or QuickTime. {% endif %}
+      <a href="{{ media_url(cap.result_path) }}" download>Download marked video</a></p>
+    {% else %}
+    <div class="panel">
+      <h2>Live session</h2>
+      <p class="small" style="margin:0">{{ cap.frames_processed or 0 }} frames checked over {{ cap.duration_s or 0 }} s.
+        Each tracked instance was saved once, with the device's GPS position at the moment it was confirmed.</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <aside class="panel">
+    <h2>{% if dets %}{{ dets|length }} found{% else %}No damage found{% endif %}</h2>
+    <ul class="counts">
+      {% for c in classes %}
+      <li><span>{{ cls(c.code) }}</span><b>{{ dets|selectattr('class_code', 'equalto', c.code)|list|length }}</b></li>
+      {% endfor %}
+    </ul>
+    {% if cap.kind == 'image' %}<p class="loc"><b>Location:</b> {{ location(cap) }}</p>{% endif %}
+    {% if cap.kind == 'video' and summary %}
+    <p class="small">{{ summary.frames_processed }} of {{ summary.frames_read }} frames checked
+      {% if summary.processing_fps %}at {{ summary.processing_fps }} frames per second{% endif %}.
+      Tracked instances must appear in at least {{ summary.min_hits }} frames to be counted.</p>
+    {% endif %}
+    {% if files %}
+    <h3>Downloads</h3>
+    <ul class="small" style="padding-left:1.1rem">{% for label, url in files %}<li><a href="{{ url }}" download>{{ label }}</a></li>{% endfor %}</ul>
+    {% endif %}
+  </aside>
+</div>
+
+{% if dets %}
+<section aria-labelledby="det-table">
+  <h2 id="det-table">Detections</h2>
+  <div class="table-wrap"><table>
+    <thead><tr>
+      <th>#</th><th>Type</th><th class="num">Confidence</th>
+      {% if cap.kind != 'image' %}<th class="num">Track</th><th class="num">Seen in frames</th><th class="num">First seen (s)</th>{% endif %}
+      {% if cap.kind == 'image' %}<th>Box (x1, y1, x2, y2 px)</th>{% endif %}
+      {% if cap.kind != 'image' %}<th>Location</th>{% endif %}
+    </tr></thead>
+    <tbody>
+    {% for d in dets %}
+      <tr>
+        <td class="num muted">{{ loop.index }}</td><td>{{ cls(d.class_code) }}</td><td class="num">{{ '%.2f'|format(d.confidence) }}</td>
+        {% if cap.kind != 'image' %}<td class="num">{{ d.track_id }}</td><td class="num">{{ d.frames_seen }}</td><td class="num">{{ '%.1f'|format(d.time_s) if d.time_s is not none else '' }}</td>{% endif %}
+        {% if cap.kind == 'image' %}<td class="num muted">{{ d.x1|round|int }}, {{ d.y1|round|int }}, {{ d.x2|round|int }}, {{ d.y2|round|int }}</td>{% endif %}
+        {% if cap.kind != 'image' %}<td>{{ location(d) }}</td>{% endif %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% endif %}
+{% endif %}
+
+{% if cap.kind == 'video' and cap.status == 'done' %}
+{% set g = summary.geotag %}
+<section id="location" aria-labelledby="loc-title">
+  <h2 id="loc-title">Location</h2>
+  {% if geotag_error %}<div class="notice errors" role="alert"><strong>The GPS track was not applied.</strong> {{ geotag_error }}</div>{% endif %}
+  {% if g %}
+    {% if g.problem %}<div class="notice errors" role="alert"><strong>No positions were added.</strong> {{ g.problem }}</div>{% endif %}
+    <p>{{ g.located }} of {{ g.instances }} damage instances placed on the map using <b>{{ g.track_name or 'the GPS track' }}</b>
+      ({{ g.track_points }} points{% if g.track_start_local %}, recorded {{ g.track_start_local }} to {{ g.track_end_local }}{% endif %}).
+      {% if g.video_start_local %}The video started at {{ g.video_start_local }} ({{ g.start_source }}){% if g.offset_s %}, with a clock offset of {{ g.offset_s }} s{% endif %}.{% endif %}
+      All times are this computer's local time.</p>
+    {% if g.located < g.instances and not g.problem %}<p class="small">The others fall outside the track or into a gap in the GPS signal, so they have no position.</p>{% endif %}
+  {% else %}
+    <p class="small">This video has no positions yet. Add a GPS track recorded while filming.</p>
+  {% endif %}
+  <form class="panel stack" method="post" action="/captures/{{ cap.id }}/geotag" enctype="multipart/form-data" data-busy="Matching…" style="max-width:46rem">
+    <div><label for="track">{% if g %}Use a different GPS track (optional){% else %}GPS track file{% endif %}</label>
+      <input id="track" name="track" type="file" accept=".gpx,.nmea,.txt,.log" {% if not g %}required{% endif %}></div>
+    <div class="row">
+      <div><label for="start_time">Video started at</label>
+        <input id="start_time" name="start_time" type="datetime-local" step="1"
+               value="{{ summary.start_override[:19] if summary.start_override else '' }}">
+        <p class="small" style="margin:0.2rem 0 0">{% if file_start %}The video file says {{ file_start.strftime('%d %b %Y %H:%M:%S') }}. Leave empty to use that.{% else %}The video file has no recording time, so type it here.{% endif %}</p></div>
+      <div><label for="offset_s">Clock offset (seconds)</label>
+        <input id="offset_s" name="offset_s" type="number" step="0.1" value="{{ summary.offset_s or 0 }}" style="width:8rem"></div>
+    </div>
+    <div class="actions"><button class="btn secondary" type="submit">{% if g %}Match again{% else %}Match to GPS track{% endif %}</button></div>
+  </form>
+</section>
+{% endif %}
+
+{% if cap.status not in ('queued', 'processing') %}
+<section>
+  <form method="post" action="/captures/{{ cap.id }}/delete" data-confirm="Delete this {{ kind_label(cap.kind)|lower }} and its {{ dets|length }} detections? This can't be undone.">
+    <button class="btn danger" type="submit">Delete this {{ kind_label(cap.kind)|lower }}</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if cap.status in ('queued', 'processing') %}<script src="/static/js/job.js" defer></script>{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+# Title page and front matter. Fill in the fields in [brackets]; they are printed on the title page.
+title: Road Damage Detection Using Deep Learning with Real-Time Road Damage Mapping
+degree: Bachelor of Science in Computer Science and Engineering
+student_name: "Tanjidul Islam Hridoy"
+student_id: "[Your student ID]"
+supervisor: "[Supervisor's name and designation]"
+department: "Department of Computer Science and Engineering"
+university: "Daffodil International University"
+date: "[Month Year of submission]"
+
+# Filled in by Claude from indirect evidence (Mac account name, university e-mail domain, project spec).
+# They stay highlighted in the Word file until you confirm them: delete a name from this list once it is correct.
+to_confirm: [student_name, department, university]
+
+# Short texts. Leave as [PENDING] until they can be written from final results.
+abstract: >-
+  [PENDING] The abstract is written last, once the results in Chapter 7 are final. It states the
+  problem, the dataset and method in two sentences, the main measured results (test mAP@0.5 and
+  mAP@0.5:0.95 of the chosen model, laptop speed), and the system that was built.
+acknowledgements: >-
+  [Write your acknowledgements here: supervisor, family, friends, the RDD2022 authors for releasing
+  the dataset.]
+declaration: >-
+  I hereby declare that this project report is my own work, carried out under the supervision of the
+  supervisor named above, and that it has not been submitted elsewhere for any degree. Results reported
+  here were obtained by running the code described in the report. Sources are acknowledged in the
+  references. [Check this text against your department's required wording.]

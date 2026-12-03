@@ -1,0 +1,30 @@
+# ------------------------------------------------------------------------------
+# Training-time augmentation policy
+#
+# Ultralytics applies these ON THE FLY to TRAINING images only. Validation and
+# test images are never augmented, so augmentation cannot leak into evaluation,
+# and no augmented copies are stored on disk.
+# Phase 2 passes these keys straight to model.train(...).
+# Preview the effect:  python -m src.data_prep.augment_preview
+# ------------------------------------------------------------------------------
+
+# Colour / lighting: sun, shade, overcast, different camera white balance
+hsv_h: 0.015      # hue shift (fraction) — kept small: asphalt is grey
+hsv_s: 0.7        # saturation change
+hsv_v: 0.4        # brightness change
+
+# Geometry
+degrees: 0.0      # NO rotation: a rotated longitudinal crack looks like a transverse one,
+                  # so rotation would silently corrupt the labels
+shear: 0.0
+perspective: 0.0
+flipud: 0.0       # NO vertical flip: the road is never above the sky
+fliplr: 0.5       # left-right mirror keeps crack orientation → label-safe
+translate: 0.1    # shift up to ±10 %
+scale: 0.5        # zoom ±50 %: damage seen closer or farther away
+
+# Composition
+mosaic: 1.0       # stitch 4 training images into one → more objects and contexts per batch
+close_mosaic: 10  # switch mosaic off for the final 10 epochs to match real images
+mixup: 0.0        # blending two road scenes makes unrealistic images → off
+cutmix: 0.0

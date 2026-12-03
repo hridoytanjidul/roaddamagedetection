@@ -1,0 +1,45 @@
+# ---------------------------------------------------------------
+# Road Damage Detection — local (Mac / laptop) dependencies
+# Install:  uv pip install -r requirements.txt   (inside .venv)
+# ---------------------------------------------------------------
+
+# --- Data handling & analysis ---
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4        # StratifiedGroupKFold for the leakage-safe split
+pyyaml>=6.0
+tqdm>=4.66
+requests>=2.31           # dataset download (HTTP range requests)
+defusedxml>=0.7          # safe parsing of the dataset's XML annotations
+
+# --- Images & visualisation ---
+opencv-python>=4.9
+pillow>=10.0
+imagehash>=4.3           # perceptual hashing for near-duplicate detection
+matplotlib>=3.8
+seaborn>=0.13
+
+# --- Deep learning (pulls in PyTorch + torchvision) ---
+ultralytics>=8.4
+lap>=0.5.12              # assignment solver used by the ByteTrack tracker (video / live counting)
+
+# --- Web application, database, reports (Phase 7) ---
+fastapi>=0.115
+uvicorn[standard]>=0.30  # the web server
+python-multipart>=0.0.9  # file uploads in FastAPI forms
+jinja2>=3.1              # HTML templates
+sqlalchemy>=2.0          # database (SQLite file in data/app/)
+reportlab>=4.0           # PDF reports
+
+# --- Phase 9 experiments (model export / INT8 quantisation) ---
+onnx>=1.17
+onnxruntime>=1.20
+onnxslim>=0.1.50         # used by the Ultralytics ONNX export
+
+# --- Thesis build (scripts/build_thesis.py) ---
+python-docx>=1.1
+
+# --- Development / tooling ---
+pytest>=8.0
+kaggle>=2.2              # Kaggle command-line tool: upload bundle, run notebooks, fetch outputs
+six                      # needed by the kaggle CLI

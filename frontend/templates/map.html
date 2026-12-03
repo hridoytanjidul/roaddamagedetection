@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Damage map – Road damage detection{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>Damage map</h1>
+  <p class="lede">Each dot is one detection, placed where the camera was when it was captured. Only detections with a GPS position can be shown. Combine repeat sightings to count each damaged spot once.</p>
+</header>
+
+<form class="filters" id="filters" aria-label="Map filters">
+  <fieldset>
+    <legend>Damage type</legend>
+    <div class="toggles">
+      {% for c in classes %}
+      <label class="toggle c-{{ c.code }}"><input type="checkbox" name="classes" value="{{ c.code }}" checked>
+        <span><span class="sw" aria-hidden="true"></span>{{ c.code }} {{ c.name }}</span></label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <div style="width: 11rem">
+    <label for="min_conf">Confidence at least <output class="range-out" data-for="min_conf">0.00</output></label>
+    <input id="min_conf" name="min_conf" type="range" min="0" max="0.9" step="0.05" value="0">
+  </div>
+  <div><label for="kind">Source</label>
+    <select id="kind" name="kind"><option value="">All</option><option value="image">Photos</option><option value="video">Videos</option><option value="live">Live camera</option></select></div>
+  <div><label for="merge_m">Repeat sightings</label>
+    <select id="merge_m" name="merge_m">
+      <option value="0">Show each one</option>
+      <option value="5">Combine within 5 m</option>
+      <option value="10">Combine within 10 m</option>
+      <option value="25">Combine within 25 m</option>
+    </select></div>
+  <div><label for="date_from">From</label><input id="date_from" name="date_from" type="date"></div>
+  <div><label for="date_to">To</label><input id="date_to" name="date_to" type="date"></div>
+  <fieldset>
+    <legend>Show as</legend>
+    <label class="radio"><input type="radio" name="view" value="points" checked> Dots</label>
+    <label class="radio"><input type="radio" name="view" value="heat"> Heatmap</label>
+  </fieldset>
+</form>
+
+<div class="map-wrap">
+  <div id="map" role="region" aria-label="Map of detected road damage"></div>
+  <div class="map-empty" id="map-empty" hidden></div>
+</div>
+<p class="small" id="map-count" aria-live="polite" style="margin-top:0.6rem"></p>
+<p class="small">Map tiles © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (needs an internet connection). Positions are as accurate as the device's GPS, typically 3–15 m outdoors.</p>
+{% endblock %}
+{% block scripts %}
+<script>window.CLASS_COLORS = {{ class_colors|tojson }};</script>
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script src="/static/vendor/leaflet/leaflet-heat.js"></script>
+<script src="/static/js/map.js" defer></script>
+{% endblock %}

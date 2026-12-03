@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "_macros.html" import cls, location, kind_label %}
+{% block title %}Reports – Road damage detection{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>Reports</h1>
+  <p class="lede">Every stored detection. Narrow the list with the filters, then download it as a spreadsheet (CSV) or a printable report (PDF).</p>
+</header>
+
+<form class="filters" method="get" action="/reports" aria-label="Report filters">
+  <input type="hidden" name="filtered" value="1">
+  <fieldset>
+    <legend>Damage type</legend>
+    <div class="toggles">
+      {% for c in classes %}
+      <label class="toggle c-{{ c.code }}"><input type="checkbox" name="classes" value="{{ c.code }}" {% if c.code in f.classes %}checked{% endif %}>
+        <span><span class="sw" aria-hidden="true"></span>{{ c.code }} {{ c.name }}</span></label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <div style="width: 11rem">
+    <label for="min_conf">Confidence at least <output class="range-out" data-for="min_conf">{{ '%.2f'|format(f.min_conf) }}</output></label>
+    <input id="min_conf" name="min_conf" type="range" min="0" max="0.9" step="0.05" value="{{ f.min_conf }}">
+  </div>
+  <div><label for="kind">Source</label>
+    <select id="kind" name="kind">
+      <option value="">All</option>
+      {% for k, label in [('image', 'Photos'), ('video', 'Videos'), ('live', 'Live camera')] %}
+      <option value="{{ k }}" {% if f.kind == k %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></div>
+  <div><label for="date_from">From</label><input id="date_from" name="date_from" type="date" value="{{ f.date_from or '' }}"></div>
+  <div><label for="date_to">To</label><input id="date_to" name="date_to" type="date" value="{{ f.date_to or '' }}"></div>
+  <div class="actions"><button class="btn secondary" type="submit">Apply filters</button>
+    {% if qs %}<a class="small" href="/reports">Clear</a>{% endif %}</div>
+</form>
+
+<div class="grid-2" style="align-items:center; margin-bottom:1.25rem">
+  <p style="margin:0"><b class="num">{{ total }}</b> {{ 'detection matches' if total == 1 else 'detections match' }},
+    <b class="num">{{ located }}</b> with a GPS location.
+    {% for c in classes %}<span style="white-space:nowrap; margin-left:0.6rem"><span class="cls c-{{ c.code }}"><span class="sw" aria-hidden="true"></span><b>{{ c.code }}</b></span> <span class="num">{{ counts[c.code] }}</span></span>{% endfor %}</p>
+  <div class="actions" style="justify-content:flex-end">
+    <a class="btn" href="/reports/detections.csv{% if qs %}?{{ qs }}{% endif %}">Download CSV</a>
+    <a class="btn secondary" href="/reports/report.pdf{% if qs %}?{{ qs }}{% endif %}">Download PDF</a>
+  </div>
+</div>
+
+{% if rows %}
+<div class="table-wrap"><table>
+  <caption class="visually-hidden">Detections matching the filters, newest first</caption>
+  <thead><tr><th>When</th><th>Source</th><th>Type</th><th class="num">Confidence</th><th>Location</th></tr></thead>
+  <tbody>
+  {% for d in rows %}
+    <tr>
+      <td class="tnum" style="white-space:nowrap">{{ d.detected_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      <td><a href="/captures/{{ d.capture_id }}">{{ kind_label(d.capture.kind) }}</a> <span class="muted">{{ (d.capture.original_name or '')|truncate(28, true) }}</span></td>
+      <td>{{ cls(d.class_code) }}</td>
+      <td class="num">{{ '%.2f'|format(d.confidence) }}</td>
+      <td>{{ location(d) }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% if total > rows|length %}<p class="small">Showing the newest {{ rows|length }} of {{ total }}. The CSV contains all of them.</p>{% endif %}
+{% else %}
+<p class="muted">No detections match. {% if qs %}<a href="/reports">Clear the filters</a> or {% endif %}<a href="/image">check some photos</a>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,58 @@
+{
+  "images": 27823,
+  "threshold": 6,
+  "exact_duplicate_sets": 1,
+  "exact_duplicate_examples": [
+    [
+      "United_States_001623",
+      "United_States_003917"
+    ]
+  ],
+  "near_duplicate_pairs_at_threshold": 1998,
+  "near_duplicate_pairs_cross_country": 12,
+  "images_with_a_near_duplicate": 2341,
+  "groups": 26321,
+  "largest_group": 74,
+  "group_size_counts": {
+    "1": 25482,
+    "2": 614,
+    "3": 105,
+    "4": 51,
+    "5": 27,
+    "6": 13,
+    "7": 11,
+    "8": 1,
+    "9": 2,
+    "10": 3,
+    "11": 2,
+    "12": 4,
+    "13": 1,
+    "14": 1,
+    "16": 1,
+    "22": 1,
+    "39": 1,
+    "74": 1
+  },
+  "nn_distance_counts": {
+    "0": 78,
+    "2": 325,
+    "4": 585,
+    "6": 1353,
+    "8": 3190,
+    "10": 6115,
+    "12": 8094,
+    "14": 6027,
+    "16": 1937,
+    "18": 119
+  },
+  "sequential_neighbour_median_distance": 30.0,
+  "random_pair_median_distance": 30.0,
+  "sequential_pairs_within_threshold_pct": 0.0,
+  "per_country_images_with_near_duplicate": {
+    "China_MotorBike": 689,
+    "Czech": 538,
+    "India": 628,
+    "Japan": 392,
+    "United_States": 94
+  }
+}
