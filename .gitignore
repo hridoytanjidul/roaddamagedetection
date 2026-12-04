@@ -37,3 +37,9 @@ data/app/
 *.db-shm
 *.bak-v*
 docs/thesis/build/
+
+# Sample test images for trying the app locally (from RDD2022)
+demo_samples/
+
+# The live photo demo on Vercel needs the exported model in the repository
+!site/api/model.onnx

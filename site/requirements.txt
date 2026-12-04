@@ -1,0 +1,4 @@
+# Python packages for the Vercel function api/detect.py (no PyTorch needed)
+onnxruntime>=1.20
+numpy>=1.26
+pillow>=10.0

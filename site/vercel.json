@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/detect.py": {
+      "maxDuration": 30,
+      "includeFiles": "api/model.onnx"
+    }
+  }
+}
