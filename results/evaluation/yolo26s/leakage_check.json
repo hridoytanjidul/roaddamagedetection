@@ -1,0 +1,11 @@
+{
+  "near_duplicate_distance": 8,
+  "all_images": 4195,
+  "clean_images": 3752,
+  "removed": 443,
+  "mAP50_all": 0.6324,
+  "mAP50-95_all": 0.3277,
+  "mAP50_clean": 0.6284,
+  "mAP50-95_clean": 0.3265,
+  "mAP50-95_difference": 0.0012
+}

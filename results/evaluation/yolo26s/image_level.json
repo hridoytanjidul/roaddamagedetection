@@ -1,0 +1,13 @@
+{
+  "confidence_threshold": 0.25,
+  "images": 4195,
+  "TP": 2555,
+  "FP": 97,
+  "FN": 308,
+  "TN": 1235,
+  "accuracy": 0.9035,
+  "precision": 0.9634,
+  "recall": 0.8924,
+  "f1": 0.9266,
+  "specificity": 0.9272
+}

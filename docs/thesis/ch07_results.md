@@ -5,15 +5,75 @@ All numbers in this chapter are read automatically from the files written by the
 
 ## Training
 
-[PENDING] The trained models' run summaries are not installed yet (`python scripts/install_trained_model.py --model yolo26s`).
+Table: Training runs (validation split, best epoch). {#tbl:training}
+
+| Model | Epochs run | Stopped early | Best epoch | Val precision | Val recall | Val mAP@0.5 | Val mAP@0.5:0.95 | Hours |
+|---|---|---|---|---|---|---|---|---|
+| YOLO26s | 81 | yes | 61 | 0.659 | 0.584 | 0.639 | 0.331 | 5.9 |
+| YOLO11s | 100 | no | 84 | 0.652 | 0.580 | 0.627 | 0.322 | 5.8 |
+
+![Training losses and validation mAP per epoch.](../../results/figures/training/training_curves.png){#fig:curves}
 
 ## Test-set results
 
-[PENDING] Test-set evaluation has not been run yet (`python -m src.evaluation.evaluate_yolo`).
+Both models were evaluated once on the 4,195 images of the test split.
+
+Table: Test-set results. P, R and F1 at the F1-optimal confidence. {#tbl:test}
+
+| Model | Precision | Recall | F1 | mAP@0.5 | mAP@0.75 | mAP@0.5:0.95 | F1-optimal confidence |
+|---|---|---|---|---|---|---|---|
+| YOLO26s | 0.669 | 0.580 | 0.622 | 0.632 | 0.294 | 0.328 | 0.29 |
+| YOLO11s | 0.630 | 0.591 | 0.610 | 0.624 | 0.287 | 0.319 | 0.24 |
+
+### Per-class results
+
+Table: Per-class test results, YOLO26s. {#tbl:perclass_yolo26s}
+
+| Class | Instances | Precision | Recall | AP@0.5 | AP@0.5:0.95 |
+|---|---|---|---|---|---|
+| D00 longitudinal crack | 2594 | 0.682 | 0.657 | 0.687 | 0.398 |
+| D10 transverse crack | 1384 | 0.638 | 0.570 | 0.620 | 0.305 |
+| D20 alligator crack | 1498 | 0.705 | 0.638 | 0.691 | 0.369 |
+| D40 pothole | 934 | 0.653 | 0.456 | 0.532 | 0.239 |
+
+![Normalised confusion matrix (columns: true class), YOLO26s, test split.](../../results/evaluation/yolo26s/confusion_matrix_normalized.png){#fig:confusion_matrix_normalized_yolo26s}
+
+![Precision–recall curves per class, YOLO26s, test split.](../../results/evaluation/yolo26s/BoxPR_curve.png){#fig:boxpr_curve_yolo26s}
+
+Table: Per-class test results, YOLO11s. {#tbl:perclass_yolo11s}
+
+| Class | Instances | Precision | Recall | AP@0.5 | AP@0.5:0.95 |
+|---|---|---|---|---|---|
+| D00 longitudinal crack | 2594 | 0.634 | 0.671 | 0.678 | 0.394 |
+| D10 transverse crack | 1384 | 0.602 | 0.577 | 0.603 | 0.291 |
+| D20 alligator crack | 1498 | 0.660 | 0.633 | 0.678 | 0.360 |
+| D40 pothole | 934 | 0.623 | 0.484 | 0.538 | 0.232 |
+
+![Normalised confusion matrix (columns: true class), YOLO11s, test split.](../../results/evaluation/yolo11s/confusion_matrix_normalized.png){#fig:confusion_matrix_normalized_yolo11s}
+
+![Precision–recall curves per class, YOLO11s, test split.](../../results/evaluation/yolo11s/BoxPR_curve.png){#fig:boxpr_curve_yolo11s}
+
+### Image-level results and leakage check
+
+Table: Image level ("does the image contain damage?", confidence 0.25) and leakage check. {#tbl:imagelevel}
+
+| Model | Accuracy | Precision | Recall | Specificity | mAP@0.5:0.95 all test images | without near-duplicates (distance ≤ 8) | difference |
+|---|---|---|---|---|---|---|---|
+| YOLO26s | 0.903 | 0.963 | 0.892 | 0.927 | 0.328 | 0.327 | 0.001 |
+| YOLO11s | 0.892 | 0.961 | 0.877 | 0.924 | 0.319 | 0.318 | 0.002 |
+
+The leakage check removed 443 of 4195 test images that have a training image within perceptual-hash distance 8.
 
 ## Speed on the laptop
 
-[PENDING] The latency benchmark has not been run yet (`python -m src.evaluation.benchmark`).
+Table: Latency per image at 640 px, batch 1 (median of single images, including pre- and post-processing). {#tbl:speed}
+
+| Model | Machine | Device | Median latency (ms) | 95th percentile (ms) | Frames per second | Parameters (M) | GFLOPs |
+|---|---|---|---|---|---|---|---|
+| YOLO26s | Apple M1 | mps | 41.6 | 46.6 | 24.0 | 9.95 | 22.8 |
+| YOLO26s | Apple M1 | cpu | 88.1 | 107.4 | 11.3 | 9.95 | 22.8 |
+| YOLO11s | Apple M1 | mps | 40.2 | 44.3 | 24.9 | 9.43 | 21.7 |
+| YOLO11s | Apple M1 | cpu | 87.2 | 92.1 | 11.5 | 9.43 | 21.7 |
 
 ## Experiments
 

@@ -91,8 +91,32 @@
   <div class="wrap">
     <h2 id="results">Results</h2>
     <!-- RESULTS:START -->
-    <p class="pending"><b>Being measured.</b> Both models have finished training. The test-set evaluation is running now; precision, recall, F1, mAP and speed will appear here as soon as they are measured. No numbers are shown before then.</p>
-    <!-- RESULTS:END -->
+<p>Measured once on the <b>4,195 test images</b>, which the models never saw during training or model selection. P, R and F1 are at the confidence that maximises F1.</p>
+<table class="results"><caption>Test-set results</caption><thead><tr><th scope="col">Model</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">mAP@0.5</th><th scope="col">mAP@0.5:0.95</th></tr></thead><tbody>
+<tr><th scope="row">YOLO26s</th><td>0.669</td><td>0.580</td><td>0.622</td><td>0.632</td><td>0.328</td></tr>
+<tr><th scope="row">YOLO11s</th><td>0.630</td><td>0.591</td><td>0.610</td><td>0.624</td><td>0.319</td></tr>
+</tbody></table>
+<table class="results"><caption>Per damage type, YOLO26s</caption><thead><tr><th scope="col">Type</th><th scope="col">Instances</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">AP@0.5</th><th scope="col">AP@0.5:0.95</th></tr></thead><tbody>
+<tr><th scope="row"><span class="sw c-d00"></span><b>D00</b> longitudinal crack</th><td>2,594</td><td>0.682</td><td>0.657</td><td>0.687</td><td>0.398</td></tr>
+<tr><th scope="row"><span class="sw c-d10"></span><b>D10</b> transverse crack</th><td>1,384</td><td>0.638</td><td>0.570</td><td>0.620</td><td>0.305</td></tr>
+<tr><th scope="row"><span class="sw c-d20"></span><b>D20</b> alligator crack</th><td>1,498</td><td>0.705</td><td>0.638</td><td>0.691</td><td>0.369</td></tr>
+<tr><th scope="row"><span class="sw c-d40"></span><b>D40</b> pothole</th><td>934</td><td>0.653</td><td>0.456</td><td>0.532</td><td>0.239</td></tr>
+</tbody></table>
+<p class="small">Leakage check, YOLO26s: mAP@0.5:0.95 is 0.328 on all test images and 0.327 without the 443 test images that have a similar training image.</p>
+<table class="results"><caption>Per damage type, YOLO11s</caption><thead><tr><th scope="col">Type</th><th scope="col">Instances</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">AP@0.5</th><th scope="col">AP@0.5:0.95</th></tr></thead><tbody>
+<tr><th scope="row"><span class="sw c-d00"></span><b>D00</b> longitudinal crack</th><td>2,594</td><td>0.634</td><td>0.671</td><td>0.678</td><td>0.394</td></tr>
+<tr><th scope="row"><span class="sw c-d10"></span><b>D10</b> transverse crack</th><td>1,384</td><td>0.602</td><td>0.577</td><td>0.603</td><td>0.291</td></tr>
+<tr><th scope="row"><span class="sw c-d20"></span><b>D20</b> alligator crack</th><td>1,498</td><td>0.660</td><td>0.633</td><td>0.678</td><td>0.360</td></tr>
+<tr><th scope="row"><span class="sw c-d40"></span><b>D40</b> pothole</th><td>934</td><td>0.623</td><td>0.484</td><td>0.538</td><td>0.232</td></tr>
+</tbody></table>
+<p class="small">Leakage check, YOLO11s: mAP@0.5:0.95 is 0.319 on all test images and 0.318 without the 443 test images that have a similar training image.</p>
+<table class="results"><caption>Speed per image at 640 px (median)</caption><thead><tr><th scope="col">Model</th><th scope="col">Machine</th><th scope="col">Device</th><th scope="col">Milliseconds</th><th scope="col">Frames per second</th></tr></thead><tbody>
+<tr><th scope="row">YOLO26s</th><td>Apple M1</td><td>Apple GPU (MPS)</td><td>41.6</td><td>24.0</td></tr>
+<tr><th scope="row">YOLO26s</th><td>Apple M1</td><td>CPU</td><td>88.1</td><td>11.3</td></tr>
+<tr><th scope="row">YOLO11s</th><td>Apple M1</td><td>Apple GPU (MPS)</td><td>40.2</td><td>24.9</td></tr>
+<tr><th scope="row">YOLO11s</th><td>Apple M1</td><td>CPU</td><td>87.2</td><td>11.5</td></tr>
+</tbody></table>
+<!-- RESULTS:END -->
     <ul class="status">
       <li><span>Done</span> Dataset preparation, training of both models, test evaluation, web app, database, map and reports, GPS track matching</li>
       <li><span>In progress</span> Experiments (formats, input size, per country, robustness) and the thesis results chapter</li>

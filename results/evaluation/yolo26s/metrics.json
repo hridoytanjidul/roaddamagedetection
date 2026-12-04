@@ -1,0 +1,93 @@
+{
+  "weights": "models/yolo26s_640/weights/best.pt",
+  "split": "test",
+  "images": 4195,
+  "subset": false,
+  "imgsz": 640,
+  "device": "mps",
+  "precision": 0.6695,
+  "recall": 0.5803,
+  "f1": 0.6217,
+  "mAP50": 0.6324,
+  "mAP75": 0.2942,
+  "mAP50-95": 0.3277,
+  "f1_optimal_confidence": 0.287,
+  "f1_at_optimal_confidence": 0.6203,
+  "speed_ms_per_image": {
+    "preprocess": 0.19,
+    "inference": 1.7,
+    "loss": 0.0,
+    "postprocess": 29.73
+  },
+  "per_class": [
+    {
+      "class": "longitudinal_crack",
+      "images": 1542,
+      "instances": 2594,
+      "precision": 0.6816,
+      "recall": 0.6573,
+      "f1": 0.6692,
+      "AP50": 0.687,
+      "AP75": 0.4105,
+      "AP50-95": 0.3976
+    },
+    {
+      "class": "transverse_crack",
+      "images": 861,
+      "instances": 1384,
+      "precision": 0.6382,
+      "recall": 0.5701,
+      "f1": 0.6022,
+      "AP50": 0.6198,
+      "AP75": 0.2494,
+      "AP50-95": 0.3051
+    },
+    {
+      "class": "alligator_crack",
+      "images": 1184,
+      "instances": 1498,
+      "precision": 0.7054,
+      "recall": 0.6379,
+      "f1": 0.67,
+      "AP50": 0.6911,
+      "AP75": 0.3401,
+      "AP50-95": 0.3686
+    },
+    {
+      "class": "pothole",
+      "images": 500,
+      "instances": 934,
+      "precision": 0.6527,
+      "recall": 0.4561,
+      "f1": 0.537,
+      "AP50": 0.5319,
+      "AP75": 0.1766,
+      "AP50-95": 0.2394
+    }
+  ],
+  "image_level": {
+    "confidence_threshold": 0.25,
+    "images": 4195,
+    "TP": 2555,
+    "FP": 97,
+    "FN": 308,
+    "TN": 1235,
+    "accuracy": 0.9035,
+    "precision": 0.9634,
+    "recall": 0.8924,
+    "f1": 0.9266,
+    "specificity": 0.9272
+  },
+  "leakage_check": {
+    "near_duplicate_distance": 8,
+    "all_images": 4195,
+    "clean_images": 3752,
+    "removed": 443,
+    "mAP50_all": 0.6324,
+    "mAP50-95_all": 0.3277,
+    "mAP50_clean": 0.6284,
+    "mAP50-95_clean": 0.3265,
+    "mAP50-95_difference": 0.0012
+  },
+  "complete": true
+}

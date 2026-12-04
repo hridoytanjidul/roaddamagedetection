@@ -1,0 +1,6 @@
+,true_longitudinal_crack,true_transverse_crack,true_alligator_crack,true_pothole,true_background
+pred_longitudinal_crack,1741,11,40,2,894
+pred_transverse_crack,16,818,6,0,523
+pred_alligator_crack,39,4,971,5,424
+pred_pothole,3,0,3,448,267
+pred_background,795,551,478,479,0

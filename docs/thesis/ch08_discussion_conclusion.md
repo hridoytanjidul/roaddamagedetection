@@ -6,7 +6,7 @@
 
 On the 4,195 test images, YOLO26s reached:
 
-* precision 0.670, recall 0.580 and F1 0.622, at its F1-optimal confidence of 0.29;
+* precision 0.669, recall 0.580 and F1 0.622, at its F1-optimal confidence of 0.29;
 * mAP@0.5 of 0.632 and mAP@0.5:0.95 of 0.328.
 
 Precision is clearly higher than recall. At the chosen threshold the model misses damage more often than it reports damage that is not there. For a road survey this is the less harmful error in one sense, because staff are not sent to non-existent damage. In another sense it matters more: about four in ten damage instances are not reported at this threshold. A survey that must not miss damage can lower the confidence threshold and accept more false alarms; the precision–recall curves in Chapter 7 show that trade-off.
@@ -34,9 +34,26 @@ Experiments E3 (larger input size) and E4 (results per country) test the first a
 
 The gap between AP@0.5 (0.632) and AP@0.75 (0.294) shows that boxes are usually placed roughly right but rarely tightly. Loose and inconsistent annotation boundaries in RDD2022 (Chapter 3) limit how tight a box can be judged correct, so part of this gap reflects the labels rather than the model.
 
-### Comparison with YOLO11s, speed and experiments
+### YOLO26s compared with YOLO11s (E1)
 
-[PENDING] Written when the YOLO11s test evaluation, the speed benchmark and experiments E2–E5 have finished.
+The two models were trained identically, so the comparison isolates the architecture.
+
+* **Accuracy.** YOLO26s scored higher on validation (mAP@0.5:0.95 0.331 against 0.322), which is the basis on which it was chosen, and the test split confirmed the direction (0.328 against 0.319). It was ahead on every damage type in AP@0.5:0.95, but only by 0.004 to 0.014; at the looser AP@0.5, YOLO11s was slightly better on potholes (0.538 against 0.532). With one training run per model, a difference of this size is a consistent but modest advantage, not proof that one architecture is better on this task.
+* **Precision and recall.** At their own F1-optimal confidences, YOLO26s was more precise (0.669 against 0.630) and YOLO11s found slightly more damage (recall 0.591 against 0.580). Part of this reflects the different thresholds (0.29 and 0.24) rather than a different ability.
+* **Training.** YOLO26s needed more time per epoch on the 2 × T4 machine (median 227 s against 198 s) but stopped early after 81 epochs, so the runs took a similar time in total (5.9 and 5.8 hours). Because it stopped before epoch 91, YOLO26s never trained through the final mosaic-free epochs that YOLO11s completed. Whether those epochs would have changed its result is not known.
+
+### Speed on the laptop
+
+On the Apple M1 GPU, both models processed one 640-pixel image in about 40 ms (YOLO26s 41.6 ms, 24.0 frames per second; YOLO11s 40.2 ms, 24.9 frames per second), including pre- and post-processing. On the CPU alone they needed 88.1 ms and 87.2 ms (about 11 frames per second).
+
+* **Real time is achieved on the GPU.** Both models exceed the 15 frames per second set as the requirement for live use (Chapter 5). On the CPU alone they do not.
+* **No speed gain from removing NMS.** YOLO26s avoids the non-maximum-suppression step, but it is also slightly larger (9.95 M against 9.43 M parameters, 22.8 against 21.7 GFLOPs). On this laptop the two effects cancelled out, and YOLO11s was 1.4 ms faster per image, a difference too small to matter in use.
+
+YOLO26s was therefore kept as the application's model, on the strength of its higher validation accuracy. The application's default confidence remains 0.25. The F1-optimal value of 0.29 was measured on the test split, and adopting it would let the test data influence a design decision.
+
+### Experiments
+
+[PENDING] Written when experiments E2–E5 have finished.
 
 ## Limitations
 

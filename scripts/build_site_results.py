@@ -15,6 +15,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site" / "index.html"
 MODELS = ["yolo26s", "yolo11s"]
+
+
+def nice(m: str) -> str:
+    """yolo26s -> YOLO26s"""
+    return m.replace("yolo", "YOLO")
 LABEL = {"longitudinal_crack": ("D00", "longitudinal crack", "c-d00"),
          "transverse_crack": ("D10", "transverse crack", "c-d10"),
          "alligator_crack": ("D20", "alligator crack", "c-d20"), "pothole": ("D40", "pothole", "c-d40")}
@@ -41,11 +46,11 @@ def main() -> None:
            '<th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th>'
            '<th scope="col">mAP@0.5</th><th scope="col">mAP@0.5:0.95</th></tr></thead><tbody>']
     for m, e in evals.items():
-        out.append(f'<tr><th scope="row">{m.upper()}</th><td>{f(e["precision"])}</td><td>{f(e["recall"])}</td>'
+        out.append(f'<tr><th scope="row">{nice(m)}</th><td>{f(e["precision"])}</td><td>{f(e["recall"])}</td>'
                    f'<td>{f(e["f1"])}</td><td>{f(e["mAP50"])}</td><td>{f(e["mAP50-95"])}</td></tr>')
     out.append("</tbody></table>")
     for m, e in evals.items():
-        out.append(f'<table class="results"><caption>Per damage type, {m.upper()}</caption><thead><tr>'
+        out.append(f'<table class="results"><caption>Per damage type, {nice(m)}</caption><thead><tr>'
                    '<th scope="col">Type</th><th scope="col">Instances</th><th scope="col">Precision</th>'
                    '<th scope="col">Recall</th><th scope="col">AP@0.5</th><th scope="col">AP@0.5:0.95</th></tr></thead><tbody>')
         for pc in e["per_class"]:
@@ -57,7 +62,7 @@ def main() -> None:
         out.append("</tbody></table>")
         lk = e.get("leakage_check", {})
         if lk.get("mAP50-95_clean") is not None:
-            out.append(f'<p class="small">Leakage check, {m.upper()}: mAP@0.5:0.95 is {f(lk["mAP50-95_all"])} on all test '
+            out.append(f'<p class="small">Leakage check, {nice(m)}: mAP@0.5:0.95 is {f(lk["mAP50-95_all"])} on all test '
                        f'images and {f(lk["mAP50-95_clean"])} without the {lk["removed"]} test images that have a similar '
                        'training image.</p>')
     bench = []
@@ -72,7 +77,7 @@ def main() -> None:
                    '<th scope="col">Milliseconds</th><th scope="col">Frames per second</th></tr></thead><tbody>')
         for m, machine, r in bench:
             dev = {"mps": "Apple GPU (MPS)", "cpu": "CPU"}.get(r["device"], r["device"])
-            out.append(f'<tr><th scope="row">{m.upper()}</th><td>{html.escape(machine)}</td><td>{dev}</td>'
+            out.append(f'<tr><th scope="row">{nice(m)}</th><td>{html.escape(machine)}</td><td>{dev}</td>'
                        f'<td>{f(r["median_ms"], 1)}</td><td>{f(r["fps_from_median"], 1)}</td></tr>')
         out.append("</tbody></table>")
     page = SITE.read_text()

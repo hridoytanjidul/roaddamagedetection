@@ -36,6 +36,11 @@ THESIS = ROOT / "docs" / "thesis"
 BUILD = THESIS / "build"
 RES = ROOT / "results"
 MODELS = ["yolo26s", "yolo11s"]
+
+
+def nice(m: str) -> str:
+    """yolo26s -> YOLO26s"""
+    return m.replace("yolo", "YOLO")
 CLASS_ORDER = ["longitudinal_crack", "transverse_crack", "alligator_crack", "pothole"]
 CLASS_LABEL = {"longitudinal_crack": "D00 longitudinal crack", "transverse_crack": "D10 transverse crack",
                "alligator_crack": "D20 alligator crack", "pothole": "D40 pothole"}
@@ -71,7 +76,7 @@ def results_chapter() -> str:
         for m, r in runs.items():
             if r:
                 v = r["val_metrics_at_best_epoch"]
-                L.append(f"| {m.upper().replace('YOLO', 'YOLO')} | {r['epochs_completed']} | {'yes' if r['stopped_early'] else 'no'} | "
+                L.append(f"| {nice(m)} | {r['epochs_completed']} | {'yes' if r['stopped_early'] else 'no'} | "
                          f"{r['best_epoch_by_val_mAP50-95']} | {_f(v['precision'])} | {_f(v['recall'])} | {_f(v['mAP50'])} | "
                          f"{_f(v['mAP50-95'])} | {_f(r.get('wall_clock_hours'), 1)} |")
         L.append("")
@@ -95,12 +100,12 @@ def results_chapter() -> str:
               "| Model | Precision | Recall | F1 | mAP@0.5 | mAP@0.75 | mAP@0.5:0.95 | F1-optimal confidence |",
               "|---|---|---|---|---|---|---|---|"]
         for m, e in done.items():
-            L.append(f"| {m.upper()} | {_f(e['precision'])} | {_f(e['recall'])} | {_f(e['f1'])} | {_f(e['mAP50'])} | "
+            L.append(f"| {nice(m)} | {_f(e['precision'])} | {_f(e['recall'])} | {_f(e['f1'])} | {_f(e['mAP50'])} | "
                      f"{_f(e['mAP75'])} | {_f(e['mAP50-95'])} | {_f(e['f1_optimal_confidence'], 2)} |")
         L.append("")
         L += ["### Per-class results", ""]
         for m, e in done.items():
-            L += [f"Table: Per-class test results, {m.upper()}. {{#tbl:perclass_{m}}}", "",
+            L += [f"Table: Per-class test results, {nice(m)}. {{#tbl:perclass_{m}}}", "",
                   "| Class | Instances | Precision | Recall | AP@0.5 | AP@0.5:0.95 |", "|---|---|---|---|---|---|"]
             for pc in sorted(e["per_class"], key=lambda r: CLASS_ORDER.index(r["class"]) if r["class"] in CLASS_ORDER else 9):
                 if pc["class"] in CLASS_ORDER:
@@ -111,14 +116,14 @@ def results_chapter() -> str:
                              ("BoxPR_curve.png", "Precision–recall curves per class")):
                 p = RES / "evaluation" / m / fig
                 if p.exists():
-                    L += [f"![{cap}, {m.upper()}, test split.]({_rel(p)}){{#fig:{fig.split('.')[0].lower()}_{m}}}", ""]
+                    L += [f"![{cap}, {nice(m)}, test split.]({_rel(p)}){{#fig:{fig.split('.')[0].lower()}_{m}}}", ""]
         L += ["### Image-level results and leakage check", "",
               "Table: Image level (\"does the image contain damage?\", confidence 0.25) and leakage check. {#tbl:imagelevel}", "",
               "| Model | Accuracy | Precision | Recall | Specificity | mAP@0.5:0.95 all test images | without near-duplicates (distance ≤ 8) | difference |",
               "|---|---|---|---|---|---|---|---|"]
         for m, e in done.items():
             il, lk = e["image_level"], e["leakage_check"]
-            L.append(f"| {m.upper()} | {_f(il['accuracy'])} | {_f(il['precision'])} | {_f(il['recall'])} | "
+            L.append(f"| {nice(m)} | {_f(il['accuracy'])} | {_f(il['precision'])} | {_f(il['recall'])} | "
                      f"{_f(il['specificity'])} | {_f(lk.get('mAP50-95_all'))} | {_f(lk.get('mAP50-95_clean'))} | "
                      f"{_f(lk.get('mAP50-95_difference'))} |")
         lk0 = next(iter(done.values()))["leakage_check"]
@@ -138,7 +143,7 @@ def results_chapter() -> str:
               "| Model | Machine | Device | Median latency (ms) | 95th percentile (ms) | Frames per second | Parameters (M) | GFLOPs |",
               "|---|---|---|---|---|---|---|---|"]
         for m, bj, r in rows:
-            L.append(f"| {m.upper()} | {bj['machine']} | {r['device']} | {_f(r['median_ms'], 1)} | {_f(r['p95_ms'], 1)} | "
+            L.append(f"| {nice(m)} | {bj['machine']} | {r['device']} | {_f(r['median_ms'], 1)} | {_f(r['p95_ms'], 1)} | "
                      f"{_f(r['fps_from_median'], 1)} | {bj['parameters_M']} | {bj['GFLOPs']} |")
         L.append("")
     else:

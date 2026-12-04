@@ -1,0 +1,38 @@
+{
+  "weights": "models/yolo26s_640/weights/best.pt",
+  "machine": "Apple M1",
+  "os": "macOS-27.2.1-arm64-arm-64bit",
+  "torch": "2.15.0",
+  "imgsz": 640,
+  "parameters_M": 9.95,
+  "GFLOPs": 22.8,
+  "layers": 260,
+  "results": [
+    {
+      "device": "mps",
+      "images": 200,
+      "mean_ms": 42.2,
+      "median_ms": 41.6,
+      "p95_ms": 46.65,
+      "fps_from_median": 24.0,
+      "ultralytics_breakdown_median_ms": {
+        "preprocess": 1.04,
+        "inference": 10.24,
+        "postprocess": 29.85
+      }
+    },
+    {
+      "device": "cpu",
+      "images": 200,
+      "mean_ms": 92.17,
+      "median_ms": 88.14,
+      "p95_ms": 107.37,
+      "fps_from_median": 11.3,
+      "ultralytics_breakdown_median_ms": {
+        "preprocess": 0.98,
+        "inference": 86.6,
+        "postprocess": 0.36
+      }
+    }
+  ]
+}

@@ -113,9 +113,16 @@ def image_level(model, images: list[Path], conf: float, args) -> dict:
     """Image-level 'damaged / not damaged' classification derived from the detector.
     Images are streamed one result at a time, so memory stays flat on an 8 GB laptop."""
     tp = fp = fn = tn = 0
-    stream = model.predict([str(p) for p in images], conf=conf, imgsz=args.imgsz, device=args.device,
-                           stream=True, verbose=False)
+    # A Python list as the source is loaded into memory completely and run as ONE batch
+    # (4,195 images -> tens of GB). A .txt file with one path per line goes through the
+    # file loader instead, which reads images lazily in batches of `batch`.
+    lst = Path(tempfile.mkdtemp()) / "image_level.txt"
+    lst.write_text("\n".join(str(p.resolve()) for p in images) + "\n")
+    stream = model.predict(str(lst), conf=conf, imgsz=args.imgsz, device=args.device,
+                           batch=16, stream=True, verbose=False)
     for path, res in tqdm(zip(images, stream), total=len(images), desc="image-level"):
+        if Path(res.path).name != path.name:
+            raise RuntimeError(f"result order mismatch: {res.path} vs {path}")
         label = YOLO_DATASET_DIR / "labels" / path.parent.name / f"{path.stem}.txt"
         truth = label.exists() and label.stat().st_size > 0
         pred = res.boxes is not None and len(res.boxes) > 0
@@ -172,6 +179,8 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=None, help="random subset for quick checks")
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--cm-only", action="store_true", help="only (re)compute the confusion matrix at --conf")
+    ap.add_argument("--resume", action="store_true",
+                    help="reuse the saved object-level metrics and leakage check; run only the missing steps")
     args = ap.parse_args()
     args.device = args.device or auto_device()
 
@@ -192,6 +201,16 @@ def main() -> None:
         print(f"Confusion matrix at confidence {args.conf}:\n{cm}\nSaved to {out}")
         return
     print(f"Evaluating {weights} on {len(images)} {args.split} images (device {args.device})")
+
+    saved, leak_file = out / "metrics.json", out / "leakage_check.json"
+    if args.resume and saved.exists() and leak_file.exists():
+        prev = json.loads(saved.read_text())
+        if prev.get("split") == args.split and prev.get("images") == len(images):
+            base = {k: prev[k] for k in ("weights", "split", "images", "subset", "imgsz", "device")}
+            metrics = {k: v for k, v in prev.items() if k not in base and k not in ("complete", "image_level", "leakage_check")}
+            leak = json.loads(leak_file.read_text())
+            print("Resuming: object-level metrics, confusion matrix and leakage check are already saved.")
+            return finish(model, images, args, out, name, base, metrics, leak)
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
@@ -222,6 +241,10 @@ def main() -> None:
                          "mAP50-95_difference": round(metrics["mAP50-95"] - mc["mAP50-95"], 4)})
         (out / "leakage_check.json").write_text(json.dumps(leak, indent=2))
 
+    finish(model, images, args, out, name, base, metrics, leak)
+
+
+def finish(model, images, args, out, name, base, metrics, leak) -> None:
     # 3) image-level damaged / not damaged
     img_level = image_level(model, images, args.conf, args)
     (out / "image_level.json").write_text(json.dumps(img_level, indent=2))
