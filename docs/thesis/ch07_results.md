@@ -79,19 +79,83 @@ Table: Latency per image at 640 px, batch 1 (median of single images, including 
 
 ### E2: model formats and precision
 
-[PENDING] Not run yet (`python -m src.experiments.e2_formats --weights …`).
+Model `yolo26s_640`, val split, 1000 images, Apple M1.
+
+Table: E2: model formats and precision. {#tbl:e2_formats}
+
+| variant | file MB | mAP50 | mAP50-95 | mAP50-95 change vs first | latency median ms | fps |
+|---|---|---|---|---|---|---|
+| pytorch_fp32_mps | 20.300 | 0.637 | 0.318 | 0.000 | 47.850 | 20.900 |
+| pytorch_fp16_mps | 20.300 | 0.636 | 0.318 | 0.001 | 40.380 | 24.800 |
+| pytorch_fp32_cpu | 20.300 | 0.637 | 0.318 | 0.000 | 96.070 | 10.400 |
+| onnx_fp32_cpu | 38.200 | 0.637 | 0.318 | 0.000 | 116.190 | 8.600 |
+| onnx_int8_cpu | 11.500 | 0.623 | 0.311 | -0.007 | 78.380 | 12.800 |
+
+![E2: model formats and precision: e2 formats.](../../results/experiments/e2_formats/e2_formats.png){#fig:e2_formats}
 
 ### E3: input size at inference
 
-[PENDING] Not run yet (`python -m src.experiments.e3_imgsz --weights …`).
+Model `yolo26s_640`, val split, 4170 images, Apple M1.
+
+Table: E3: input size at inference. {#tbl:e3_imgsz}
+
+| imgsz | mAP50 | mAP50-95 | AP50-95 longitudinal crack | AP50-95 transverse crack | AP50-95 alligator crack | AP50-95 pothole | latency median ms |
+|---|---|---|---|---|---|---|---|
+| 480 | 0.633 | 0.321 | 0.375 | 0.293 | 0.389 | 0.228 | 30.680 |
+| 640 | 0.639 | 0.330 | 0.391 | 0.311 | 0.389 | 0.230 | 43.450 |
+| 800 | 0.638 | 0.323 | 0.378 | 0.305 | 0.376 | 0.234 | 64.280 |
+| 960 | 0.615 | 0.302 | 0.357 | 0.283 | 0.347 | 0.219 | 88.860 |
+
+![E3: input size at inference: e3 imgsz.](../../results/experiments/e3_imgsz/e3_imgsz.png){#fig:e3_imgsz}
 
 ### E4: results per country (test split)
 
-[PENDING] Not run yet (`python -m src.experiments.e4_country --weights …`).
+Model `yolo26s_640`, test split, 4195 images, Apple M1.
+
+Table: E4: results per country (test split). {#tbl:e4_country}
+
+| country | images | instances | precision | recall | mAP50 | mAP50-95 |
+|---|---|---|---|---|---|---|
+| all countries | 4195 | 6410 | 0.669 | 0.580 | 0.632 | 0.328 |
+| China_MotorBike | 331 | 891 | 0.887 | 0.855 | 0.902 | 0.576 |
+| Czech | 422 | 240 | 0.477 | 0.332 | 0.368 | 0.164 |
+| India | 1154 | 1062 | 0.487 | 0.420 | 0.410 | 0.177 |
+| Japan | 1572 | 2563 | 0.645 | 0.530 | 0.581 | 0.276 |
+| United_States | 716 | 1654 | 0.698 | 0.598 | 0.643 | 0.397 |
+
+![E4: results per country (test split): e4 country.](../../results/experiments/e4_country/e4_country.png){#fig:e4_country}
 
 ### E5: robustness to synthetic corruptions (test split)
 
-[PENDING] Not run yet (`python -m src.experiments.e5_robustness --weights …`).
+Model `yolo26s_640`, test split, 1000 images, Apple M1.
+
+Table: E5: robustness to synthetic corruptions (test split). {#tbl:e5_robustness}
+
+| corruption | strength | mAP50 | mAP50-95 | mAP50-95 relative drop pct |
+|---|---|---|---|---|
+| clean | 0 | 0.625 | 0.326 | 0.000 |
+| low_light | 1 | 0.593 | 0.313 | 4.000 |
+| low_light | 2 | 0.476 | 0.244 | 25.200 |
+| low_light | 3 | 0.198 | 0.099 | 69.600 |
+| motion_blur | 1 | 0.448 | 0.222 | 32.000 |
+| motion_blur | 2 | 0.192 | 0.083 | 74.400 |
+| motion_blur | 3 | 0.065 | 0.024 | 92.600 |
+| fog | 1 | 0.617 | 0.324 | 0.700 |
+| fog | 2 | 0.606 | 0.318 | 2.700 |
+| fog | 3 | 0.580 | 0.305 | 6.600 |
+| rain | 1 | 0.527 | 0.277 | 15.100 |
+| rain | 2 | 0.449 | 0.240 | 26.300 |
+| rain | 3 | 0.362 | 0.195 | 40.400 |
+| jpeg | 1 | 0.551 | 0.281 | 13.800 |
+| jpeg | 2 | 0.369 | 0.178 | 45.400 |
+| jpeg | 3 | 0.155 | 0.070 | 78.500 |
+| noise | 1 | 0.565 | 0.289 | 11.500 |
+| noise | 2 | 0.401 | 0.203 | 37.700 |
+| noise | 3 | 0.196 | 0.095 | 70.900 |
+
+![E5: robustness to synthetic corruptions (test split): e5 examples.](../../results/experiments/e5_robustness/e5_examples.png){#fig:e5_examples}
+
+![E5: robustness to synthetic corruptions (test split): e5 robustness.](../../results/experiments/e5_robustness/e5_robustness.png){#fig:e5_robustness}
 
 ### E6: counting accuracy on real video
 

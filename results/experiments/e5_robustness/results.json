@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "weights": "models/yolo26s_640/weights/best.pt",
+    "split": "test",
+    "images": 1000,
+    "seed": 42,
+    "machine": "Apple M1",
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "torch": "2.15.0",
+    "ultralytics": "8.4.216"
+  },
+  "rows": [
+    {
+      "corruption": "clean",
+      "strength": 0,
+      "mAP50": 0.6252,
+      "mAP50-95": 0.3263,
+      "recall": 0.5809,
+      "precision": 0.6415,
+      "mAP50-95_relative_drop_pct": 0.0
+    },
+    {
+      "corruption": "low_light",
+      "strength": 1,
+      "mAP50": 0.5934,
+      "mAP50-95": 0.3131,
+      "recall": 0.5256,
+      "precision": 0.6396,
+      "mAP50-95_relative_drop_pct": 4.0
+    },
+    {
+      "corruption": "low_light",
+      "strength": 2,
+      "mAP50": 0.4765,
+      "mAP50-95": 0.2442,
+      "recall": 0.4254,
+      "precision": 0.6275,
+      "mAP50-95_relative_drop_pct": 25.2
+    },
+    {
+      "corruption": "low_light",
+      "strength": 3,
+      "mAP50": 0.1981,
+      "mAP50-95": 0.0992,
+      "recall": 0.2258,
+      "precision": 0.4098,
+      "mAP50-95_relative_drop_pct": 69.6
+    },
+    {
+      "corruption": "motion_blur",
+      "strength": 1,
+      "mAP50": 0.4484,
+      "mAP50-95": 0.222,
+      "recall": 0.4399,
+      "precision": 0.535,
+      "mAP50-95_relative_drop_pct": 32.0
+    },
+    {
+      "corruption": "motion_blur",
+      "strength": 2,
+      "mAP50": 0.1921,
+      "mAP50-95": 0.0834,
+      "recall": 0.2199,
+      "precision": 0.3765,
+      "mAP50-95_relative_drop_pct": 74.4
+    },
+    {
+      "corruption": "motion_blur",
+      "strength": 3,
+      "mAP50": 0.0646,
+      "mAP50-95": 0.0242,
+      "recall": 0.0915,
+      "precision": 0.2223,
+      "mAP50-95_relative_drop_pct": 92.6
+    },
+    {
+      "corruption": "fog",
+      "strength": 1,
+      "mAP50": 0.6172,
+      "mAP50-95": 0.324,
+      "recall": 0.5477,
+      "precision": 0.6807,
+      "mAP50-95_relative_drop_pct": 0.7
+    },
+    {
+      "corruption": "fog",
+      "strength": 2,
+      "mAP50": 0.6055,
+      "mAP50-95": 0.3176,
+      "recall": 0.5506,
+      "precision": 0.6433,
+      "mAP50-95_relative_drop_pct": 2.7
+    },
+    {
+      "corruption": "fog",
+      "strength": 3,
+      "mAP50": 0.5801,
+      "mAP50-95": 0.3048,
+      "recall": 0.5517,
+      "precision": 0.621,
+      "mAP50-95_relative_drop_pct": 6.6
+    },
+    {
+      "corruption": "rain",
+      "strength": 1,
+      "mAP50": 0.5275,
+      "mAP50-95": 0.2769,
+      "recall": 0.4882,
+      "precision": 0.6197,
+      "mAP50-95_relative_drop_pct": 15.1
+    },
+    {
+      "corruption": "rain",
+      "strength": 2,
+      "mAP50": 0.4485,
+      "mAP50-95": 0.2405,
+      "recall": 0.4293,
+      "precision": 0.6249,
+      "mAP50-95_relative_drop_pct": 26.3
+    },
+    {
+      "corruption": "rain",
+      "strength": 3,
+      "mAP50": 0.3616,
+      "mAP50-95": 0.1945,
+      "recall": 0.3538,
+      "precision": 0.5812,
+      "mAP50-95_relative_drop_pct": 40.4
+    },
+    {
+      "corruption": "jpeg",
+      "strength": 1,
+      "mAP50": 0.551,
+      "mAP50-95": 0.2814,
+      "recall": 0.5029,
+      "precision": 0.628,
+      "mAP50-95_relative_drop_pct": 13.8
+    },
+    {
+      "corruption": "jpeg",
+      "strength": 2,
+      "mAP50": 0.3692,
+      "mAP50-95": 0.1781,
+      "recall": 0.3463,
+      "precision": 0.523,
+      "mAP50-95_relative_drop_pct": 45.4
+    },
+    {
+      "corruption": "jpeg",
+      "strength": 3,
+      "mAP50": 0.1546,
+      "mAP50-95": 0.0703,
+      "recall": 0.1599,
+      "precision": 0.4728,
+      "mAP50-95_relative_drop_pct": 78.5
+    },
+    {
+      "corruption": "noise",
+      "strength": 1,
+      "mAP50": 0.5649,
+      "mAP50-95": 0.2887,
+      "recall": 0.5256,
+      "precision": 0.6157,
+      "mAP50-95_relative_drop_pct": 11.5
+    },
+    {
+      "corruption": "noise",
+      "strength": 2,
+      "mAP50": 0.4008,
+      "mAP50-95": 0.2033,
+      "recall": 0.3924,
+      "precision": 0.5575,
+      "mAP50-95_relative_drop_pct": 37.7
+    },
+    {
+      "corruption": "noise",
+      "strength": 3,
+      "mAP50": 0.196,
+      "mAP50-95": 0.0948,
+      "recall": 0.2271,
+      "precision": 0.384,
+      "mAP50-95_relative_drop_pct": 70.9
+    }
+  ]
+}

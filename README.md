@@ -9,6 +9,8 @@ Final Year Project (CSE). A YOLO-based system that detects four kinds of road da
 
 The build plan and current status are in [docs/ROADMAP.md](docs/ROADMAP.md).
 
+**Results:** test-set numbers for both models are in [results/evaluation/model_comparison.md](results/evaluation/model_comparison.md), generated from the evaluation files. **Project page:** https://roaddamagedetection-eight.vercel.app
+
 ---
 
 ## 1. Setup (macOS / Linux)
@@ -111,7 +113,7 @@ python -m src.inference.video  drive.mp4  [--stride 2] [--no-track]     # → me
 python -m src.realtime.webcam  [--source 0 | video.mp4 | http://phone-ip:8080/video] [--record]
 ```
 
-Common options: `--weights` (default `models/yolo26s_640/weights/best.pt`), `--conf 0.25` and `--device mps|cpu`.
+Common options: `--weights` (default `models/yolo26s_640/weights/best.pt`), `--conf 0.25`, `--device mps|cpu` and `--fp32`. On a GPU the detector uses 16-bit inference by default (about 20 % faster with the same accuracy, experiment E2). Ultralytics 8.4 warns that its `half` option is deprecated; it still works in the pinned version.
 
 * **Images:** the output is the annotated image plus `detections.json` (class, confidence, box, counts).
 * **Videos:** the output is an annotated H.264 MP4, plus:

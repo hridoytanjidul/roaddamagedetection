@@ -60,7 +60,7 @@ def country_of(image: Path | str) -> str:
 
 
 def evaluate(model, images: list[Path], split: str, imgsz: int = 640, device: str | None = None,
-             half: bool = False, batch: int = 16, data_yaml: Path | None = None) -> dict:
+             half: bool = False, batch: int = 16, data_yaml: Path | None = None, rect: bool = True) -> dict:
     """Ultralytics validation on exactly these images; returns the metrics dict from evaluate_yolo.collect.
     Exported models (ONNX) have a fixed batch size of 1: pass batch=1 for them."""
     device = device or auto_device()
@@ -68,7 +68,7 @@ def evaluate(model, images: list[Path], split: str, imgsz: int = 640, device: st
         tmp = Path(tmp)
         y = data_yaml or subset_yaml(images, split, tmp)
         m = model.val(data=str(y), split=split, imgsz=imgsz, batch=batch, conf=0.001, iou=0.7, device=device,
-                      half=half, plots=False, project=str(tmp), name="val", exist_ok=True, verbose=False)
+                      half=half, rect=rect, plots=False, project=str(tmp), name="val", exist_ok=True, verbose=False)
         return collect(m)
 
 

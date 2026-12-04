@@ -15,6 +15,7 @@ conf  — minimum confidence (0–1) for a detection to be kept. Higher means fe
 iou   — overlap threshold used to merge duplicate boxes (YOLO11 NMS). YOLO26 is
         NMS-free and does not need it.
 imgsz — the network input size; keep the training value (640).
+half  — 16-bit inference; on by default on a GPU (faster, same accuracy, see experiment E2).
 """
 from __future__ import annotations
 
@@ -57,7 +58,7 @@ def auto_device() -> str:
 
 class Detector:
     def __init__(self, weights: str | Path, conf: float = 0.25, iou: float = 0.7,
-                 imgsz: int = 640, device: str | None = None):
+                 imgsz: int = 640, device: str | None = None, half: bool | None = None):
         from ultralytics import YOLO
 
         weights = Path(weights)
@@ -69,6 +70,9 @@ class Detector:
         self.model = YOLO(str(weights))
         self.conf, self.iou, self.imgsz = conf, iou, imgsz
         self.device = device or auto_device()
+        # 16-bit inference on a GPU: experiment E2 measured it about 20 % faster on the Apple M1 GPU with no
+        # loss of accuracy. CPUs gain nothing from it, so they stay at 32-bit.
+        self.half = (self.device != "cpu") if half is None else bool(half and self.device != "cpu")
         self.names = self.model.names                       # {id: name}
         # map model class ids to our D-codes when the model was trained on our 4 classes
         ours = [CLASS_NAMES[c] for c in CLASS_CODES]
@@ -93,7 +97,8 @@ class Detector:
         return out
 
     def _kwargs(self) -> dict:
-        return dict(conf=self.conf, iou=self.iou, imgsz=self.imgsz, device=self.device, verbose=False)
+        return dict(conf=self.conf, iou=self.iou, imgsz=self.imgsz, device=self.device, half=self.half,
+                    verbose=False)
 
     # --------------------------------------------------------------------- API
     def predict(self, image_bgr: np.ndarray) -> list[Detection]:
@@ -133,7 +138,9 @@ def add_detector_args(ap) -> None:
     ap.add_argument("--iou", type=float, default=0.7, help="NMS IoU threshold (YOLO11)")
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--device", default=None, help="'mps', 'cpu' or '0' (default: auto)")
+    ap.add_argument("--fp32", action="store_true", help="use 32-bit inference on the GPU (default: 16-bit)")
 
 
 def detector_from_args(args) -> Detector:
-    return Detector(args.weights, conf=args.conf, iou=args.iou, imgsz=args.imgsz, device=args.device)
+    return Detector(args.weights, conf=args.conf, iou=args.iou, imgsz=args.imgsz, device=args.device,
+                    half=False if getattr(args, "fp32", False) else None)

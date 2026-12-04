@@ -68,6 +68,7 @@ python -m src.experiments.run_all --weights models/yolo26s_640/weights/best.pt  
   * Only the convolutions of the backbone and neck are quantised.
   * The detection head stays in floating point. Its output tensor holds box coordinates (0–640) and class scores (0–1) together, so with one shared 8-bit scale every score rounds to zero. A first attempt that quantised everything scored 0 mAP for exactly this reason.
 * **Data:** a validation subset of 1,000 images for accuracy; 200 single test images for latency.
+* **Same input for every variant:** all variants are evaluated on square 640 × 640 letterboxed images. Exported ONNX models have a fixed input shape and cannot use Ultralytics' rectangular batches. A first run that let the PyTorch variants use rectangular batches made ONNX FP32 look 0.019 mAP worse, a difference caused by the preprocessing, not the format. That run was discarded.
 * **Limits:**
   * **Core ML (Apple's own format, which can use the Neural Engine) could not be tested.** coremltools 9.0 does not support PyTorch 2.15, and the export fails. This is a limitation of the toolchain at the time of the experiment, not a measured result.
   * Latency depends on the machine. State "Apple M1, 8 GB" with every number.

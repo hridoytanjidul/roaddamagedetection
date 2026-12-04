@@ -16,7 +16,8 @@ does not support the PyTorch version used here (2.15), and the export fails. Thi
 as a limitation, not hidden.
 
 Accuracy: Ultralytics validation on a seeded subset of the VALIDATION split (a deployment
-decision, so the test split is not used). Speed: 200 single images, batch 1, median latency.
+decision, so the test split is not used), with square 640x640 letterboxing for every variant
+(the exported models have a fixed input shape). Speed: 200 single images, batch 1, median latency.
 
     python -m src.experiments.e2_formats --weights models/yolo26s_640/weights/best.pt
 """
@@ -105,7 +106,10 @@ def main() -> None:
         for name, path, device, half, batch in variants:
             print(f"\n=== {name} ===")
             model = YOLO(str(path), task="detect")
-            m = evaluate(model, images, args.split, device=device, half=half, batch=batch)
+            # rect=False: every variant sees the same square 640x640 letterboxed input. The exported
+            # ONNX models have a fixed input shape and cannot use Ultralytics' rectangular batches,
+            # so without this the comparison would mix up format and preprocessing.
+            m = evaluate(model, images, args.split, device=device, half=half, batch=batch, rect=False)
             b = bench(model, bench_imgs, device, 640, half=half)
             rows.append({"variant": name, "file_MB": round(path.stat().st_size / 1e6, 1),
                          **flat(m), "latency_median_ms": b["median_ms"], "latency_p95_ms": b["p95_ms"],
@@ -116,7 +120,8 @@ def main() -> None:
         r["speedup_vs_first"] = round(base["latency_median_ms"] / r["latency_median_ms"], 2)
 
     md = (f"# E2 — model formats on this Mac\n\n{args.split} split, {len(images)} images (seed {SEED}); "
-          f"latency = median of {args.bench_n} single images at 640 px, batch 1.\n\n"
+          f"Every variant evaluated with square 640×640 input; latency = median of {args.bench_n} single images "
+          f"at 640 px, batch 1.\n\n"
           + table(rows, ["variant", "file_MB", "mAP50", "mAP50-95", "mAP50-95_change_vs_first",
                          "latency_median_ms", "fps", "speedup_vs_first"])
           + "\n\nCore ML could not be tested: coremltools 9.0 does not support PyTorch 2.15.\n")

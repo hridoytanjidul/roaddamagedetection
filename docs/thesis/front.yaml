@@ -14,9 +14,22 @@ to_confirm: [student_name, department, university]
 
 # Short texts. Leave as [PENDING] until they can be written from final results.
 abstract: >-
-  [PENDING] The abstract is written last, once the results in Chapter 7 are final. It states the
-  problem, the dataset and method in two sentences, the main measured results (test mAP@0.5 and
-  mAP@0.5:0.95 of the chosen model, laptop speed), and the system that was built.
+  Road authorities need current information on where roads are cracked or broken, but manual surveys are slow
+  and infrequent. This project builds and evaluates a system that detects four types of road damage
+  (longitudinal, transverse and alligator cracks, and potholes) in photos, videos and a live camera with a deep
+  learning detector, counts each damage instance once by tracking it across video frames, and places it on a map
+  using the GPS position of the capturing device. A training set of 27,822 images from five countries of the
+  public RDD2022 dataset was audited, de-duplicated with perceptual hashing and split so that near-duplicate
+  images never appear in both training and test data. Two detectors, YOLO26s and YOLO11s, were trained under
+  identical conditions on cloud GPUs. On the untouched test split of 4,195 images, the selected YOLO26s
+  reached a mAP@0.5 of 0.632 and a mAP@0.5:0.95 of 0.328, slightly ahead of YOLO11s (0.624 and 0.319), and
+  decided correctly in 90.4 % of images whether the road was damaged. A leakage check showed that the score was
+  not inflated by similar images. On an Apple M1 laptop the model processes about 24 images per second, enough for
+  live use. Locations come only from real positioning data: photo GPS tags, the browser's GPS, or a GPS track
+  matched to a video by time. The web application stores every detection in a database and provides a map with
+  filters and a heatmap, and CSV and PDF reports. Experiments showed that 16-bit inference is about 20 % faster
+  without loss of accuracy, that 8-bit quantisation keeps 98 % of the accuracy at a third of the model size, that
+  accuracy varies strongly between countries, and that motion blur is the condition that harms detection most.
 acknowledgements: >-
   [Write your acknowledgements here: supervisor, family, friends, the RDD2022 authors for releasing
   the dataset.]
