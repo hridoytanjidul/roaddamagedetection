@@ -117,10 +117,42 @@
 <tr><th scope="row">YOLO11s</th><td>Apple M1</td><td>CPU</td><td>87.2</td><td>11.5</td></tr>
 </tbody></table>
 <!-- RESULTS:END -->
+    <h3 id="experiments">Experiments</h3>
+    <!-- EXPERIMENTS:START -->
+<p>Run on the chosen model, YOLO26s, on the same laptop (Apple M1). Settings that decide how the app runs the model were measured on validation images; the others on test images.</p>
+<h4>Formats and precision</h4><table class="results"><caption>Same model, different formats (1,000 validation images, identical 640 × 640 input)</caption><thead><tr><th scope="col">Format</th><th scope="col">File size</th><th scope="col">mAP@0.5:0.95</th><th scope="col">Milliseconds</th><th scope="col">Frames per second</th></tr></thead><tbody>
+<tr><th scope="row">PyTorch, 32-bit, Apple GPU</th><td>20.3 MB</td><td>0.318</td><td>47.9</td><td>20.9</td></tr>
+<tr><th scope="row">PyTorch, 16-bit, Apple GPU</th><td>20.3 MB</td><td>0.318</td><td>40.4</td><td>24.8</td></tr>
+<tr><th scope="row">PyTorch, 32-bit, CPU</th><td>20.3 MB</td><td>0.318</td><td>96.1</td><td>10.4</td></tr>
+<tr><th scope="row">ONNX, 32-bit, CPU</th><td>38.2 MB</td><td>0.318</td><td>116.2</td><td>8.6</td></tr>
+<tr><th scope="row">ONNX, 8-bit integer, CPU</th><td>11.5 MB</td><td>0.311</td><td>78.4</td><td>12.8</td></tr>
+</tbody></table><p class="small">16-bit on the GPU is faster at the same accuracy, so the app uses it. The 8-bit model is a third of the size and the fastest option without a GPU.</p>
+<h4>Input size</h4><table class="results"><caption>The 640-pixel model run at other sizes (4,170 validation images)</caption><thead><tr><th scope="col">Input size</th><th scope="col">mAP@0.5:0.95</th><th scope="col">Pothole AP@0.5:0.95</th><th scope="col">Milliseconds</th></tr></thead><tbody>
+<tr><th scope="row">480 px</th><td>0.321</td><td>0.228</td><td>30.7</td></tr>
+<tr><th scope="row">640 px</th><td>0.330</td><td>0.230</td><td>43.5</td></tr>
+<tr><th scope="row">800 px</th><td>0.323</td><td>0.234</td><td>64.3</td></tr>
+<tr><th scope="row">960 px</th><td>0.302</td><td>0.219</td><td>88.9</td></tr>
+</tbody></table>
+<h4>Per country</h4><table class="results"><caption>Test images split by RDD2022 subset</caption><thead><tr><th scope="col">Subset</th><th scope="col">Images</th><th scope="col">mAP@0.5</th><th scope="col">mAP@0.5:0.95</th></tr></thead><tbody>
+<tr><th scope="row">All subsets</th><td>4,195</td><td>0.632</td><td>0.328</td></tr>
+<tr><th scope="row">China MotorBike</th><td>331</td><td>0.902</td><td>0.576</td></tr>
+<tr><th scope="row">Czech</th><td>422</td><td>0.368</td><td>0.164</td></tr>
+<tr><th scope="row">India</th><td>1,154</td><td>0.410</td><td>0.177</td></tr>
+<tr><th scope="row">Japan</th><td>1,572</td><td>0.581</td><td>0.276</td></tr>
+<tr><th scope="row">United States</th><td>716</td><td>0.643</td><td>0.397</td></tr>
+</tbody></table><p class="small">Accuracy depends far more on where the images come from than on which of the two models is used.</p>
+<h4>Bad conditions (synthetic)</h4><table class="results"><caption>Drop in mAP@0.5:0.95 from the clean score (0.326) at three strengths, 1,000 test images</caption><thead><tr><th scope="col">Condition</th><th scope="col">Mild</th><th scope="col">Medium</th><th scope="col">Strong</th></tr></thead><tbody>
+<tr><th scope="row">Low light</th><td>−4 %</td><td>−25 %</td><td>−70 %</td></tr>
+<tr><th scope="row">Motion blur</th><td>−32 %</td><td>−74 %</td><td>−93 %</td></tr>
+<tr><th scope="row">Fog</th><td>−1 %</td><td>−3 %</td><td>−7 %</td></tr>
+<tr><th scope="row">Rain</th><td>−15 %</td><td>−26 %</td><td>−40 %</td></tr>
+<tr><th scope="row">JPEG compression</th><td>−14 %</td><td>−45 %</td><td>−78 %</td></tr>
+<tr><th scope="row">Sensor noise</th><td>−12 %</td><td>−38 %</td><td>−71 %</td></tr>
+</tbody></table><p class="small">Motion blur harms detection most; fog hardly at all. These are simulated conditions, an indication rather than real-world accuracy.</p>
+<!-- EXPERIMENTS:END -->
     <ul class="status">
-      <li><span>Done</span> Dataset preparation, training of both models, test evaluation, web app, database, map and reports, GPS track matching</li>
-      <li><span>In progress</span> Experiments (formats, input size, per country, robustness) and the thesis results chapter</li>
-      <li><span>Next</span> Field test on local roads with own footage and GPS</li>
+      <li><span>Done</span> Dataset preparation, training and test evaluation of both models, experiments on formats, input size, countries and bad conditions, web app with database, map and reports, GPS track matching, thesis</li>
+      <li><span>Next</span> Field test on local roads with own footage and GPS, and a count of damage by hand to check the automatic counting</li>
     </ul>
   </div>
 </section>
