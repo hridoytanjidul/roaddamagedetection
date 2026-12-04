@@ -2,7 +2,41 @@
 
 ## Discussion of the results
 
-[PENDING] This section is written once the results in Chapter 7 are final. It will interpret the measured numbers: the YOLO26s–YOLO11s comparison, the classes and countries where the model is weak, the size of any leakage gap, the speed and accuracy trade-offs of E2 and E3, and the robustness findings of E5. It will not compare them with challenge results measured on other test sets.
+### Overall accuracy of the deployed model
+
+On the 4,195 test images, YOLO26s reached:
+
+* precision 0.670, recall 0.580 and F1 0.622, at its F1-optimal confidence of 0.29;
+* mAP@0.5 of 0.632 and mAP@0.5:0.95 of 0.328.
+
+Precision is clearly higher than recall. At the chosen threshold the model misses damage more often than it reports damage that is not there. For a road survey this is the less harmful error in one sense, because staff are not sent to non-existent damage. In another sense it matters more: about four in ten damage instances are not reported at this threshold. A survey that must not miss damage can lower the confidence threshold and accept more false alarms; the precision–recall curves in Chapter 7 show that trade-off.
+
+The validation mAP@0.5:0.95 at the selected epoch (0.331) and the test value (0.328) are almost identical. Choosing the best epoch on the validation split therefore did not overfit it in a way that the test split exposes.
+
+### Near-duplicate leakage
+
+Removing the 443 test images that have a training image within hash distance 8 changed the test mAP@0.5:0.95 from 0.3277 to 0.3265, a difference of 0.0012. Near-duplicates that the grouped split could not catch did not measurably inflate the result. The grouped split had already kept every test image more than 6 hash bits away from all training images (Chapter 3), so this check measured only the remaining, borderline similarity, and found it harmless.
+
+### Differences between damage types
+
+The per-class results did not follow the expectation stated in Chapter 2.
+
+* **Expected:** long, thin cracks would be hardest at strict IoU thresholds, because their start and end points are ambiguous.
+* **Observed:** alligator cracks (AP@0.5 0.691) and longitudinal cracks (0.687) were detected best, transverse cracks were lower (0.620), and **potholes were the weakest class** (AP@0.5 0.532, AP@0.5:0.95 0.239, recall 0.456).
+
+Several properties of the data, documented in Chapter 3, are consistent with this, although none of them is proven here to be the cause:
+
+* potholes are the smallest objects, with a median size of about 49 pixels at the 640-pixel input;
+* they are the least frequent class (about 15 % of the training boxes);
+* more than half of them come from a single subset (India).
+
+Experiments E3 (larger input size) and E4 (results per country) test the first and third explanations directly.
+
+The gap between AP@0.5 (0.632) and AP@0.75 (0.294) shows that boxes are usually placed roughly right but rarely tightly. Loose and inconsistent annotation boundaries in RDD2022 (Chapter 3) limit how tight a box can be judged correct, so part of this gap reflects the labels rather than the model.
+
+### Comparison with YOLO11s, speed and experiments
+
+[PENDING] Written when the YOLO11s test evaluation, the speed benchmark and experiments E2–E5 have finished.
 
 ## Limitations
 

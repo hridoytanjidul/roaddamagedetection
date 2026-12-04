@@ -35,7 +35,7 @@ The other outcomes:
 
 **Which threshold do P, R and F1 use?** Ultralytics reports them at the confidence threshold that maximises mean F1 over the classes. That threshold is reported as `f1_optimal_confidence`, and it's a good default `--conf` for the app.
 
-**Why is mAP lower for cracks than for potholes, or the other way round?** Long thin cracks have fuzzy start and end points. Two annotators would draw different boxes for the same crack, so even a good prediction can have a low IoU. Expect D00 and D10 to score lower on mAP@0.5:0.95. This reflects how the dataset was labelled, not just model weakness. Discuss it in the thesis.
+**Why do the classes score differently?** Two things pull in opposite directions. Long thin cracks have fuzzy start and end points, so two annotators would draw different boxes for the same crack and even a good prediction can have a low IoU. Potholes, on the other hand, are the smallest and least frequent objects in this dataset. On the test split the pothole class scored lowest (see Chapter 7 of the thesis), so object size and frequency mattered more than boundary fuzziness here. This reflects the data as well as the model.
 
 ## 3. Curves and plots
 
@@ -44,7 +44,7 @@ The other outcomes:
 | `BoxPR_curve.png` | Precision (y) against recall (x), one line per class. The closer a line reaches the top-right corner, the better. The area under each line is that class's AP. |
 | `BoxF1_curve.png` | F1 against confidence threshold. The peak shows the best threshold, and a flat top means the model isn't sensitive to the exact choice. |
 | `BoxP_curve.png`, `BoxR_curve.png` | Raising the confidence threshold increases precision and decreases recall. Use these to choose a threshold for a specific use. For example, a city maintenance survey may prefer high recall. |
-| `confusion_matrix.png` / `confusion_matrix.csv` | Rows = **predicted** class, columns = **true** class, plus a *background* row and column (see below). Counted at confidence ≥ 0.25 and IoU ≥ 0.45. |
+| `confusion_matrix.png` / `confusion_matrix.csv` | Rows = **predicted** class, columns = **true** class, plus a *background* row and column (see below). Counted at the app's confidence threshold (0.25 by default) with one-to-one matching at IoU > 0.5, in a separate pass from the mAP calculation. |
 | `confusion_matrix_normalized.png` | The same matrix with each column divided by its total. The diagonal is per-class recall. |
 
 **Reading the confusion matrix:**

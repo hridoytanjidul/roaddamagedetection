@@ -8,12 +8,12 @@ Each phase ends with a review. The next phase starts only after confirmation.
 |---|---|---|---|---|
 | 0 | Planning | Dataset and model choice, methodology, architecture | — | done |
 | 1 | Setup + dataset preparation | Skeleton, environment, download, audit, de-duplication, leakage-safe split, YOLO dataset, EDA figures | Mac | done |
-| 2 | YOLO training | Kaggle notebook, YOLO26s + YOLO11s runs, `best.pt`, loss curves | Kaggle GPU | speed tests done. The first full runs failed (figshare blocked Kaggle) and were restarted on 2026-12-04 with the dataset uploaded to Kaggle. |
-| 3 | Evaluation (+ optional CNN) | Test-set P/R/F1, mAP@0.5, mAP@0.5:0.95, per-class AP, confusion matrix, error analysis | Mac | code done and tested with the stand-in model; waiting for trained weights |
+| 2 | YOLO training | Kaggle notebook, YOLO26s + YOLO11s runs, `best.pt`, loss curves | Kaggle GPU | done (2026-12-04): YOLO26s stopped early at epoch 81 (best 61, val mAP@0.5:0.95 0.331); YOLO11s ran 100 epochs (best 84, val 0.322) |
+| 3 | Evaluation (+ optional CNN) | Test-set P/R/F1, mAP@0.5, mAP@0.5:0.95, per-class AP, confusion matrix, error analysis | Mac | running on the trained models |
 | 4 | Inference & real-time | Image / video / webcam modules, tracking-based counting, export | Mac | code done and tested (webcam tested with a video file as the source) |
 | 5 | GPS & geotagging | EXIF, GPX sync, browser GPS, NMEA reader, distance-based de-duplication | Mac + phone | done: EXIF, browser GPS, GPX / NMEA track sync for videos, distance-based merging. Live USB-receiver reading not built (needs hardware + pyserial). |
 | 6 | Database | ERD, `schema.sql`, SQLAlchemy models, CRUD, tests | Mac | done: SQLAlchemy models, CRUD, schema versioning with automatic upgrade, ERD + `schema.sql` in docs/database/, tests |
-| 7 | Web application | FastAPI backend and HTML frontend: dashboard, image, video, live | Mac + phone | done and tested; runs on the 1-epoch development model until training finishes |
+| 7 | Web application | FastAPI backend and HTML frontend: dashboard, image, video, live | Mac + phone | done and tested; runs the trained YOLO26s |
 | 8 | Map & reports | Leaflet map, class colours, filters, heatmap, CSV/PDF export | Mac | done (built with the web app); Folium maps for the thesis still to do |
 | 9 | Optimisation & experiments | Model size, quantisation, input size, cross-country, robustness, field test | Kaggle + Mac | code for E2–E6 done and tested on the development model; real runs wait for the trained model. E3b/E4b/E5b need extra GPU time; E6–E8 need your own footage or labels. |
 | 10 | Documentation & demo | Thesis chapters, UML diagrams, verified IEEE references, demo script | — | Chapters 1–6 drafted, diagrams, 28 verified references, Word build, demo script done. Results chapter fills in automatically from results/; the abstract, discussion and conclusion are written after the results. |

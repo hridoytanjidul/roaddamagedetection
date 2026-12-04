@@ -68,7 +68,7 @@ python scripts/make_kaggle_bundle.py        # → dist/rdd_kaggle_bundle.zip (co
 3. Choose **GPU T4 x2** and turn **Internet** on.
 4. Run the speed test, then the full training.
 
-On Kaggle the notebook rebuilds the dataset from figshare and checks that it is identical (`python -m src.data_prep.verify`).
+On Kaggle the notebook uses the prepared dataset uploaded as a private Kaggle dataset (figshare refused downloads from Kaggle's servers), and checks that it is identical to the split (`python -m src.data_prep.verify`). When a run finishes, `python scripts/install_trained_model.py --model yolo26s` downloads and installs it.
 
 Quick local smoke test of the training code (about 3 minutes, any machine):
 

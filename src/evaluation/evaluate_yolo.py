@@ -8,7 +8,7 @@ What it measures (explained in docs/metrics_explained.md)
 -----------------
 * object level (Ultralytics validator, confidence >= 0.001, all IoU thresholds):
   precision, recall, F1, mAP@0.5, mAP@0.5:0.95, overall and per class,
-  confusion matrix, PR curve, F1/P/R-vs-confidence curves
+  PR curve, F1/P/R-vs-confidence curves; confusion matrix at --conf (a second pass)
 * image level ("does this image contain road damage?", at --conf):
   accuracy, precision, recall, F1, specificity; this backs the
   "damaged road section" idea used by the app
@@ -89,21 +89,40 @@ def collect(m) -> dict:
     }
 
 
+def confusion_at(model, data_yaml: Path, split: str, args, out: Path, tmp: Path) -> pd.DataFrame:
+    """Confusion matrix at the deployment confidence (--conf), not at the 0.001 used for mAP.
+
+    Ultralytics builds its confusion matrix at the validation run's own confidence threshold;
+    at 0.001 almost every faint guess counts as a detection, so the matrix would be
+    meaningless. A second pass at --conf gives the matrix a user of the app would see.
+    Matching is one-to-one at IoU > 0.5 (Ultralytics 8.4)."""
+    import shutil
+    m = model.val(data=str(data_yaml), split=split, imgsz=args.imgsz, batch=args.batch, conf=args.conf, iou=0.7,
+                  device=args.device, plots=True, project=str(tmp), name="cm", exist_ok=True, verbose=False)
+    for png in ("confusion_matrix.png", "confusion_matrix_normalized.png"):
+        if (tmp / "cm" / png).exists():
+            shutil.copy(tmp / "cm" / png, out / png)
+    cm = pd.DataFrame(m.confusion_matrix.matrix.astype(int),
+                      index=[f"pred_{n}" for n in LABEL_NAMES + ["background"]],
+                      columns=[f"true_{n}" for n in LABEL_NAMES + ["background"]])
+    cm.to_csv(out / "confusion_matrix.csv")
+    return cm
+
+
 def image_level(model, images: list[Path], conf: float, args) -> dict:
-    """Image-level 'damaged / not damaged' classification derived from the detector."""
+    """Image-level 'damaged / not damaged' classification derived from the detector.
+    Images are streamed one result at a time, so memory stays flat on an 8 GB laptop."""
     tp = fp = fn = tn = 0
-    for i in tqdm(range(0, len(images), 32), desc="image-level"):
-        batch = images[i:i + 32]
-        results = model.predict([str(p) for p in batch], conf=conf, imgsz=args.imgsz,
-                                device=args.device, verbose=False)
-        for path, res in zip(batch, results):
-            label = YOLO_DATASET_DIR / "labels" / path.parent.name / f"{path.stem}.txt"
-            truth = label.exists() and label.stat().st_size > 0
-            pred = res.boxes is not None and len(res.boxes) > 0
-            tp += truth and pred
-            fp += (not truth) and pred
-            fn += truth and not pred
-            tn += (not truth) and not pred
+    stream = model.predict([str(p) for p in images], conf=conf, imgsz=args.imgsz, device=args.device,
+                           stream=True, verbose=False)
+    for path, res in tqdm(zip(images, stream), total=len(images), desc="image-level"):
+        label = YOLO_DATASET_DIR / "labels" / path.parent.name / f"{path.stem}.txt"
+        truth = label.exists() and label.stat().st_size > 0
+        pred = res.boxes is not None and len(res.boxes) > 0
+        tp += truth and pred
+        fp += (not truth) and pred
+        fn += truth and not pred
+        tn += (not truth) and not pred
     n = tp + fp + fn + tn
     prec = tp / (tp + fp) if tp + fp else 0.0
     rec = tp / (tp + fn) if tp + fn else 0.0
@@ -111,6 +130,20 @@ def image_level(model, images: list[Path], conf: float, args) -> dict:
             "accuracy": round((tp + tn) / n, 4) if n else None, "precision": round(prec, 4),
             "recall": round(rec, 4), "f1": round(2 * prec * rec / (prec + rec), 4) if prec + rec else 0.0,
             "specificity": round(tn / (tn + fp), 4) if tn + fp else None}
+
+
+def free_memory() -> None:
+    """Release what the previous validation pass left behind (important on 8 GB machines)."""
+    import gc
+    gc.collect()
+    try:
+        import torch
+        if torch.backends.mps.is_available():
+            torch.mps.empty_cache()
+        elif torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except Exception:
+        pass
 
 
 def nearest_train_distance(images: list[Path]) -> dict[str, int]:
@@ -138,6 +171,7 @@ def main() -> None:
     ap.add_argument("--leak-dist", type=int, default=8)
     ap.add_argument("--limit", type=int, default=None, help="random subset for quick checks")
     ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--cm-only", action="store_true", help="only (re)compute the confusion matrix at --conf")
     args = ap.parse_args()
     args.device = args.device or auto_device()
 
@@ -152,18 +186,27 @@ def main() -> None:
         rng = np.random.default_rng(SEED)
         images = sorted(rng.choice(images, size=min(args.limit, len(images)), replace=False).tolist())
     model = YOLO(str(weights))
+    if args.cm_only:
+        with tempfile.TemporaryDirectory() as tmp:
+            cm = confusion_at(model, subset_yaml(images, args.split, Path(tmp)), args.split, args, out, Path(tmp))
+        print(f"Confusion matrix at confidence {args.conf}:\n{cm}\nSaved to {out}")
+        return
     print(f"Evaluating {weights} on {len(images)} {args.split} images (device {args.device})")
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         # 1) object-level metrics + plots
-        m = run_val(model, subset_yaml(images, args.split, tmp), args.split, args, out, plots=True)
+        data_yaml = subset_yaml(images, args.split, tmp)
+        m = run_val(model, data_yaml, args.split, args, out, plots=True)
         metrics = collect(m)
-        cm = pd.DataFrame(m.confusion_matrix.matrix.astype(int),
-                          index=[f"pred_{n}" for n in LABEL_NAMES + ["background"]],
-                          columns=[f"true_{n}" for n in LABEL_NAMES + ["background"]])
-        cm.to_csv(out / "confusion_matrix.csv")
+        del m
+        base = {"weights": str(weights), "split": args.split, "images": len(images),
+                "subset": bool(args.limit), "imgsz": args.imgsz, "device": args.device}
         pd.DataFrame(metrics["per_class"]).to_csv(out / "per_class.csv", index=False)
+        (out / "metrics.json").write_text(json.dumps({**base, **metrics, "complete": False}, indent=2))
+        free_memory()
+        confusion_at(model, data_yaml, args.split, args, out, tmp)
+        free_memory()
 
         # 2) leakage sensitivity: drop images with a near-duplicate in train
         dist = nearest_train_distance(images)
@@ -174,6 +217,7 @@ def main() -> None:
         if 0 < len(clean) < len(images):
             mc = collect(run_val(model, subset_yaml(clean, args.split, tmp), args.split, args,
                                  tmp / "clean_eval", plots=False))
+            free_memory()
             leak.update({"mAP50_clean": mc["mAP50"], "mAP50-95_clean": mc["mAP50-95"],
                          "mAP50-95_difference": round(metrics["mAP50-95"] - mc["mAP50-95"], 4)})
         (out / "leakage_check.json").write_text(json.dumps(leak, indent=2))
@@ -182,9 +226,7 @@ def main() -> None:
     img_level = image_level(model, images, args.conf, args)
     (out / "image_level.json").write_text(json.dumps(img_level, indent=2))
 
-    result = {"weights": str(weights), "split": args.split, "images": len(images),
-              "subset": bool(args.limit), "imgsz": args.imgsz, "device": args.device,
-              **metrics, "image_level": img_level, "leakage_check": leak}
+    result = {**base, **metrics, "image_level": img_level, "leakage_check": leak, "complete": True}
     (out / "metrics.json").write_text(json.dumps(result, indent=2))
 
     print(f"\n=== {name} on {args.split} ({len(images)} images) ===")

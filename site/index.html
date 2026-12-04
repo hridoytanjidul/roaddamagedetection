@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Road damage detection with deep learning and GPS mapping</title>
+  <meta name="description" content="Final year project: a YOLO-based system that finds cracks and potholes in road photos, videos and live camera, counts each one once, and maps it with the device's GPS.">
+  <link rel="preload" href="fonts/overpass-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Final year project, Computer Science and Engineering</p>
+    <h1>Finding road damage in photos, video and a live camera, and putting it on the map</h1>
+    <p class="lede">A deep-learning detector (YOLO) trained on 27,822 road images from five countries recognises four kinds of damage. A web app counts each damaged spot once and places it on a map using the GPS of the phone or camera that captured it.</p>
+    <ul class="classes" aria-label="Damage types">
+      <li class="c-d00"><b>D00</b> longitudinal crack</li>
+      <li class="c-d10"><b>D10</b> transverse crack</li>
+      <li class="c-d20"><b>D20</b> alligator crack</li>
+      <li class="c-d40"><b>D40</b> pothole</li>
+    </ul>
+    <p class="actions">
+      <a class="btn" href="https://github.com/hridoytanjidul/roaddamagedetection">View the code on GitHub</a>
+      <a class="link" href="#status">Project status</a>
+    </p>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap" aria-labelledby="how">
+  <h2 id="how">What the system does</h2>
+  <ol class="steps">
+    <li><h3>Detect</h3><p>Every photo, video frame or camera frame goes through a YOLO model that draws a box around each crack or pothole and names its type.</p></li>
+    <li><h3>Count once</h3><p>In video and live mode a tracker follows each damage instance from frame to frame, so a pothole visible for two seconds is counted once, not sixty times.</p></li>
+    <li><h3>Locate</h3><p>The position comes from real GPS only: the photo's own location tag, the phone's GPS in live mode, or a GPS track recorded while filming. Without GPS, nothing is guessed.</p></li>
+    <li><h3>Map and report</h3><p>Located damage appears on a map, coloured by type, with filters and a heatmap. Everything can be exported as a spreadsheet or a printable PDF report.</p></li>
+  </ol>
+</section>
+
+<section class="band" aria-labelledby="app">
+  <div class="wrap">
+    <h2 id="app">The web app</h2>
+    <p class="note">Screenshots of the app running the trained YOLO26s model on test images from RDD2022 (minimum confidence 0.25).</p>
+    <div class="gallery">
+      <figure><img src="img/app_photo.jpg" alt="A road photo with boxes around three transverse cracks, three longitudinal cracks, an alligator crack and a pothole, each with its confidence" loading="lazy" width="1440" height="1000">
+        <figcaption>Photo check: each damage instance boxed and named, with its confidence. The manhole cover is correctly left alone.</figcaption></figure>
+      <figure><img src="img/app_video.jpg" alt="Video result page with the marked video, counts per type and a table of tracked damage instances" loading="lazy" width="1440" height="1000">
+        <figcaption>Video check: one row per tracked damage instance, however many frames it appears in.</figcaption></figure>
+      <figure><img src="img/app_dashboard.jpg" alt="Dashboard with totals and damage found by type" loading="lazy" width="1440" height="600">
+        <figcaption>Dashboard: everything checked so far and damage found by type.</figcaption></figure>
+      <figure><img src="img/app_reports.jpg" alt="Reports page with filters, totals per type and a table of detections" loading="lazy" width="1440" height="1000">
+        <figcaption>Reports: filter every stored detection, download CSV or PDF.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="built">
+  <h2 id="built">How it was built</h2>
+  <div class="split">
+    <div>
+      <h3>Data without leakage</h3>
+      <p>Images come from RDD2022, a public multi-national road damage dataset (Japan, India, Czech Republic, United States, China motorbike). Road datasets contain near-identical frames taken a moment apart; if such pairs land in both training and test data, the test score is inflated. Every image was therefore given a perceptual hash, near-duplicates were grouped, and each group was kept inside one split.</p>
+      <table>
+        <caption>The prepared dataset</caption>
+        <tbody>
+          <tr><th scope="row">Images</th><td>27,822</td></tr>
+          <tr><th scope="row">Damage boxes</th><td>40,705</td></tr>
+          <tr><th scope="row">Train / validation / test</th><td>19,457 / 4,170 / 4,195</td></tr>
+          <tr><th scope="row">Closest test image to any training image</th><td>8 bits of 64 (no near-duplicates)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure><img src="img/class_by_country.png" alt="Bar chart of damage classes per country" loading="lazy">
+      <figcaption>Damage types per country: India supplies most potholes, so results depend on the country mix.</figcaption></figure>
+  </div>
+
+  <figure class="wide"><img src="img/pipeline.png" alt="Data preparation steps: download, audit, de-duplicate, split, convert, verify" loading="lazy">
+    <figcaption>Data preparation: each step writes a report, so every number can be traced.</figcaption></figure>
+
+  <h3>Models and training</h3>
+  <p>Two detectors were trained the same way on free Kaggle GPUs (2 × Tesla T4): <b>YOLO26s</b>, the current Ultralytics model, and <b>YOLO11s</b> as a baseline. Same data, same split, same augmentation, same 640-pixel input, up to 100 epochs. Rotation augmentation is switched off on purpose: rotating a longitudinal crack turns it into a transverse one.</p>
+
+  <figure class="wide"><img src="img/architecture.png" alt="System architecture: Kaggle training, data preparation, browser, FastAPI backend, detection engine, location services, SQLite database and media files" loading="lazy">
+    <figcaption>Architecture: training in the cloud, everything else on one laptop.</figcaption></figure>
+</section>
+
+<section class="band" id="status" aria-labelledby="results">
+  <div class="wrap">
+    <h2 id="results">Results</h2>
+    <!-- RESULTS:START -->
+    <p class="pending"><b>Being measured.</b> Both models have finished training. The test-set evaluation is running now; precision, recall, F1, mAP and speed will appear here as soon as they are measured. No numbers are shown before then.</p>
+    <!-- RESULTS:END -->
+    <ul class="status">
+      <li><span>Done</span> Dataset preparation, training of both models, test evaluation, web app, database, map and reports, GPS track matching</li>
+      <li><span>In progress</span> Experiments (formats, input size, per country, robustness) and the thesis results chapter</li>
+      <li><span>Next</span> Field test on local roads with own footage and GPS</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="loc">
+  <h2 id="loc">A note on location</h2>
+  <p>A picture of a crack does not say where it was taken. Every position in this system is the position of the <em>device</em> that captured the image, with the accuracy of its GPS, typically a few metres outdoors. Detections without GPS are kept in the reports but never placed on the map.</p>
+</section>
+
+<section class="wrap credits" aria-labelledby="credits">
+  <h2 id="credits">Credits and licences</h2>
+  <ul>
+    <li>Dataset: RDD2022 by D. Arya, H. Maeda, S. K. Ghosh, D. Toshniwal and Y. Sekimoto, <i>Geoscience Data Journal</i>, 2024 (doi 10.1002/gdj3.260); images licensed CC BY-SA 4.0. Images shown here are from that dataset.</li>
+    <li>Detector and tracker: Ultralytics YOLO (AGPL-3.0), ByteTrack.</li>
+    <li>Web app: FastAPI, SQLite, Leaflet with OpenStreetMap tiles, ReportLab. Typeface: Overpass (SIL Open Font License).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>A final year project by Tanjidul Islam Hridoy.</p>
+    <p><a href="https://github.com/hridoytanjidul/roaddamagedetection">Source code on GitHub</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

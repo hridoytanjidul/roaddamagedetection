@@ -55,7 +55,7 @@ Augmentation is applied online, to training images only (@tbl:aug). The policy f
 * **No rotation and no vertical flip.** Rotating a longitudinal crack by 90° turns it into a transverse crack, so rotation would corrupt the labels. A road never appears above the sky, so vertical flips would create impossible images.
 * **Small hue change.** Asphalt is grey, so hue shifts stay small.
 * **Scale and translation.** These simulate damage seen from different distances.
-* **Mosaic** [@bochkovskiy2020]. Combining four images adds objects and context to each batch. It is switched off for the final 10 epochs so the model finishes training on realistic single images.
+* **Mosaic** [@bochkovskiy2020]. Combining four images adds objects and context to each batch. It is switched off for the final 10 epochs of the 100-epoch budget so the model finishes training on realistic single images. A run that stops early, before epoch 91, never reaches that phase (Chapter 7).
 * **No MixUp or CutMix.** Blending road scenes produces unrealistic images, so both are off.
 
 Table: Augmentation policy (configs/augmentation.yaml). {#tbl:aug}

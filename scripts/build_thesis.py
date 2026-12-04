@@ -84,7 +84,8 @@ def results_chapter() -> str:
 
     # --- test results
     L += ["## Test-set results", ""]
-    done = {m: e for m, e in evals.items() if e and e.get("split") == "test" and not e.get("subset")}
+    done = {m: e for m, e in evals.items()
+            if e and e.get("split") == "test" and not e.get("subset") and e.get("complete") is not False}
     if not done:
         L += ["[PENDING] Test-set evaluation has not been run yet (`python -m src.evaluation.evaluate_yolo`).", ""]
     else:
